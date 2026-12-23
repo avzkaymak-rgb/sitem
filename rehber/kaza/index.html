@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trafik Kazası Rehberi</title>
+<meta name="description" content="Trafik kazasında kusur kimde görülebilir? İlgili KTK maddeleri, kaza yerinde yapılacaklar, sigorta başvurusu ve süreler; birkaç soruda.">
+<style>
+/* Düzen: üstte araç sekmeleri; solda girdi formu, sağda yedi bölümlü döküm. Dar ekranda tek sütun. */
+:root {
+  --zemin: #f4f7f9;
+  --yuzey: #ffffff;
+  --murekkep: #15212c;
+  --soluk: #566673;
+  --cizgi: #d3dce3;
+  --vurgu: #1d5a7a;
+  --vurgu-acik: #e2edf3;
+  --ok: #2c6b3c;      --ok-zemin: #e3f1e6;
+  --kismen: #85570a;  --kismen-zemin: #fbf0d9;
+  --yok: #a1341d;     --yok-zemin: #f9e4df;
+  --f-baslik: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --f-govde: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-sayi: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zemin: #0f171e; --yuzey: #16212a; --murekkep: #e3eaf0; --soluk: #9aabb8; --cizgi: #2b3a46;
+    --vurgu: #7fb6d6; --vurgu-acik: #1c3342;
+    --ok: #8fd19f; --ok-zemin: #193323; --kismen: #e9bd6a; --kismen-zemin: #3a2d12; --yok: #f0a08e; --yok-zemin: #3d1f18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --zemin: #0f171e; --yuzey: #16212a; --murekkep: #e3eaf0; --soluk: #9aabb8; --cizgi: #2b3a46;
+  --vurgu: #7fb6d6; --vurgu-acik: #1c3342;
+  --ok: #8fd19f; --ok-zemin: #193323; --kismen: #e9bd6a; --kismen-zemin: #3a2d12; --yok: #f0a08e; --yok-zemin: #3d1f18;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--zemin); color: var(--murekkep);
+  font: 15px/1.55 var(--f-govde);
+}
+.sarmal {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--vurgu); }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+
+/* Üst bant */
+.ust { border-bottom: 1px solid var(--cizgi); background: var(--yuzey); }
+.ust .sarmal { padding-block: 18px 0; display: grid; gap: 14px; }
+.ust-satir { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; justify-content: space-between; }
+h1 { font: 600 1.6rem/1.2 var(--f-baslik); margin: 0; text-wrap: balance; }
+.etiket-prototip {
+  font: 500 0.72rem/1 var(--f-govde); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--kismen); background: var(--kismen-zemin); padding: 6px 9px; border-radius: 3px;
+}
+.alt-baslik { margin: 0; color: var(--soluk); max-width: 70ch; }
+nav.sekmeler { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.sekmeler a {
+  text-decoration: none; color: var(--soluk); padding: 10px 14px; white-space: nowrap;
+  border-bottom: 3px solid transparent; font-weight: 500;
+}
+nav.sekmeler a[aria-current="page"] { color: var(--murekkep); border-bottom-color: var(--vurgu); }
+nav.sekmeler a:hover { color: var(--murekkep); }
+
+/* Gövde */
+main .sarmal { padding-block: 24px 40px; }
+.panel[hidden] { display: none !important; }
+.arac-ust { display: grid; gap: 4px; margin-bottom: 18px; }
+h2 { font: 600 1.35rem/1.25 var(--f-baslik); margin: 0; text-wrap: balance; }
+.arac-ust p { margin: 0; color: var(--soluk); max-width: 72ch; }
+.dayanak-satiri { font-size: 0.85rem; }
+.izgara { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .izgara { grid-template-columns: minmax(0, 1fr); } }
+
+form.girdi {
+  background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px;
+  padding: 18px; display: grid; gap: 14px;
+}
+.ornek-not { font-size: 0.8rem; color: var(--soluk); background: var(--vurgu-acik); padding: 8px 10px; border-radius: 4px; margin: 0; }
+.alan { display: grid; gap: 5px; }
+.alan label, .alan .ad { font-weight: 500; font-size: 0.9rem; }
+.alan small { color: var(--soluk); font-size: 0.78rem; }
+input[type="text"], input[type="date"], input[type="number"], select {
+  font: inherit; color: var(--murekkep); background: var(--zemin);
+  border: 1px solid var(--cizgi); border-radius: 4px; padding: 8px 10px; width: 100%;
+}
+input.sayi { font-family: var(--f-sayi); }
+.secim { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9rem; }
+.secim input { margin-top: 4px; }
+fieldset { border: 1px solid var(--cizgi); border-radius: 4px; padding: 10px 12px; margin: 0; display: grid; gap: 6px; }
+legend { font-weight: 500; font-size: 0.9rem; padding: 0 4px; }
+button.hesapla {
+  font: 600 0.95rem var(--f-govde); background: var(--vurgu); color: var(--yuzey);
+  border: 0; border-radius: 4px; padding: 10px 14px; cursor: pointer;
+}
+button.hesapla:hover { filter: brightness(1.08); }
+
+/* Döküm */
+.dokum { display: grid; gap: 18px; min-width: 0; }
+.sonuc {
+  background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 18px 20px;
+  display: grid; gap: 6px;
+}
+.sonuc .ad { font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--soluk); }
+.sonuc .tutar { font: 600 2rem/1.15 var(--f-sayi); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sonuc .ek { color: var(--soluk); font-size: 0.9rem; }
+.sonuc-ikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; }
+.hata {
+  background: var(--yok-zemin); color: var(--yok); border-radius: 6px; padding: 14px 16px; font-weight: 500;
+}
+.uyari { background: var(--kismen-zemin); color: var(--kismen); border-radius: 4px; padding: 10px 12px; font-size: 0.9rem; }
+section.bolum { display: grid; gap: 8px; min-width: 0; }
+h3 {
+  font: 600 0.78rem/1.3 var(--f-govde); letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--soluk); margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--cizgi);
+}
+.tablo-kap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+th { font-weight: 500; color: var(--soluk); font-size: 0.8rem; }
+td.s, th.s { text-align: right; font-family: var(--f-sayi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.toplam td { font-weight: 600; border-bottom: 0; border-top: 2px solid var(--murekkep); }
+tr.vurgulu td { background: var(--vurgu-acik); }
+.formul { font-family: var(--f-sayi); font-size: 0.78rem; color: var(--soluk); }
+ul.liste { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.kucuk { font-size: 0.82rem; color: var(--soluk); }
+.damga { font-family: var(--f-sayi); font-size: 0.78rem; color: var(--soluk); display: grid; gap: 2px; }
+
+.durum {
+  display: inline-block; font: 500 0.72rem/1 var(--f-govde); letter-spacing: 0.03em;
+  padding: 4px 7px; border-radius: 3px; white-space: nowrap;
+}
+.durum.dogrulandi { color: var(--ok); background: var(--ok-zemin); }
+.durum.kismen { color: var(--kismen); background: var(--kismen-zemin); }
+.durum.dogrulanmadi { color: var(--yok); background: var(--yok-zemin); }
+.durum.kullanici { color: var(--soluk); background: var(--vurgu-acik); }
+.durum::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
+
+/* Parametre kütüğü */
+.kutuk-kart { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 16px 18px; display: grid; gap: 8px; }
+.kutuk-kart .baslik { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; }
+.kutuk-kart .deger { font: 600 1.25rem var(--f-sayi); }
+.kutuk-kart .kod { font-family: var(--f-sayi); font-size: 0.75rem; color: var(--soluk); }
+.kutuk-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+dl.ozellik { margin: 0; display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 10px; font-size: 0.85rem; }
+dl.ozellik dt { color: var(--soluk); }
+dl.ozellik dd { margin: 0; overflow-wrap: anywhere; }
+.aciklama { max-width: 72ch; display: grid; gap: 10px; }
+.aciklama p { margin: 0; }
+
+footer { border-top: 1px solid var(--cizgi); }
+footer .sarmal { padding-block: 18px 28px; color: var(--soluk); font-size: 0.82rem; display: grid; gap: 4px; }
+footer p { margin: 0; max-width: 80ch; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Dönem satırları, kartlar */
+.ikili { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+fieldset.donem { gap: 10px; }
+button.ikincil {
+  font: 500 0.85rem var(--f-govde); background: transparent; color: var(--vurgu);
+  border: 1px solid var(--cizgi); border-radius: 4px; padding: 7px 10px; cursor: pointer; justify-self: start;
+}
+button.ikincil:hover { border-color: var(--vurgu); }
+h3.bolum-baslik { margin: 8px 0 12px; }
+.kart-liste { display: grid; gap: 14px; margin-bottom: 28px; }
+.kart { scroll-margin-top: 16px; }
+.kart:target { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.kart-baslik { font-weight: 500; }
+details summary { cursor: pointer; color: var(--vurgu); font-weight: 500; font-size: 0.9rem; }
+.madde-metni { font-size: 0.88rem; display: grid; gap: 6px; padding: 8px 0 4px; max-width: 75ch; }
+.madde-metni p { margin: 0; }
+.alintilar { display: grid; gap: 8px; }
+blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--cizgi); font-size: 0.9rem; max-width: 80ch; }
+.yorum { background: var(--vurgu-acik); border-radius: 4px; padding: 10px 12px; display: grid; gap: 4px; }
+.yorum p { margin: 0; font-size: 0.9rem; }
+.ad-kucuk { font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--soluk); }
+.ikili > *, .ikili input { min-width: 0; }
+fieldset.donem input[type="date"] { padding-inline: 6px; font-size: 0.85rem; }
+
+</style>
+<style>
+/* Akış düzeni: tek sütun, okunur genişlik. Renk ve yazı tipleri site-prototip/assets/stil.css jetonlarından gelir.
+   Tek ek jeton: acil süre kartı için --acil (yok/yok-zemin ailesinden türetildi). */
+:root { --acil: var(--yok); --acil-zemin: var(--yok-zemin); }
+
+.akis { max-width: 720px; margin: 0 auto; display: grid; gap: 20px; }
+.akis p { margin: 0; }
+.ornek-bant {
+  background: var(--kismen-zemin); color: var(--kismen); border-radius: 4px; padding: 10px 12px;
+  font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+}
+.ilerleme { display: grid; gap: 6px; }
+.ilerleme .cubuk { height: 4px; background: var(--cizgi); border-radius: 2px; overflow: hidden; }
+.ilerleme .dolu { height: 100%; background: var(--vurgu); transition: width .2s ease; }
+.ilerleme .yazi { font-size: 0.78rem; color: var(--soluk); letter-spacing: 0.04em; }
+
+.soru { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 20px; display: grid; gap: 14px; }
+.soru h2 { font-size: 1.3rem; }
+.soru .ipucu { color: var(--soluk); font-size: 0.88rem; }
+.secenekler { display: grid; gap: 8px; }
+.secenek {
+  display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; border: 1px solid var(--cizgi);
+  border-radius: 4px; cursor: pointer; background: var(--zemin);
+}
+.secenek:hover { border-color: var(--vurgu); }
+.secenek:has(input:checked) { border-color: var(--vurgu); background: var(--vurgu-acik); }
+.secenek input { margin-top: 3px; }
+.secenek small { display: block; color: var(--soluk); font-size: 0.8rem; }
+.ek-alan { display: grid; gap: 5px; padding-left: 4px; }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.soru .hata { font-size: 0.9rem; padding: 10px 12px; }
+
+/* Sonuç */
+.sonuc-sayfa { display: grid; gap: 22px; }
+.blok { display: grid; gap: 10px; }
+.blok > h3 { margin-bottom: 2px; }
+.sure-karti {
+  border: 2px solid var(--acil); background: var(--acil-zemin); border-radius: 6px; padding: 16px 18px; display: grid; gap: 6px;
+}
+.sure-karti .ad { font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--acil); font-weight: 600; }
+.sure-karti .tarih { font: 600 1.8rem/1.15 var(--f-sayi); color: var(--murekkep); font-variant-numeric: tabular-nums; }
+.sure-karti .kalan { font-weight: 500; color: var(--acil); }
+.bilgi-karti { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.alacak { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; }
+.alacak .ust-sira { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; }
+.alacak .baslik { font-weight: 600; }
+.alacak .tutar { font: 600 1.25rem var(--f-sayi); font-variant-numeric: tabular-nums; }
+.alacak .tutar small { font: 400 0.78rem var(--f-govde); color: var(--soluk); }
+.etiket { display: inline-block; font: 500 0.72rem/1 var(--f-govde); padding: 5px 8px; border-radius: 3px; white-space: nowrap; }
+.etiket.gelebilir { color: var(--ok); background: var(--ok-zemin); }
+.etiket.bagli, .etiket.belirsiz { color: var(--kismen); background: var(--kismen-zemin); }
+.etiket.gelmez { color: var(--soluk); background: var(--vurgu-acik); }
+.destek { border-left: 3px solid var(--kismen); padding: 4px 0 4px 14px; display: grid; gap: 8px; }
+.kunye { font-size: 0.85rem; color: var(--soluk); display: grid; gap: 8px; }
+.dayanak-liste { display: grid; gap: 6px; }
+.dayanak-liste details { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 4px; padding: 8px 12px; }
+.dayanak-liste .madde-metni { color: var(--murekkep); }
+.kunye .damga { font-size: 0.75rem; }
+.uyari-kutu { background: var(--vurgu-acik); border-radius: 4px; padding: 12px 14px; font-size: 0.88rem; }
+
+@media print {
+  .ust nav, .dugmeler, .ornek-bant, footer button { display: none !important; }
+  .sure-karti, .alacak, .bilgi-karti { break-inside: avoid; }
+  details { display: block; } details > * { display: block; }
+}
+
+.bilgi-karti.dikkat { border-color: var(--acil); }
+#kod { width: 100%; max-width: 100%; }
+.hesap-link { margin: 6px 0 0; font-weight: 600; }
+.hesap-link a { text-decoration: none; border-bottom: 1px solid currentColor; }
+.ayrinti { margin-top: 8px; border: 1px solid var(--cizgi); border-radius: 6px; }
+.ayrinti > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; }
+.ayrinti-ic { padding: 0 12px 12px; display: grid; gap: 8px; }
+.tablo-kap { overflow-x: auto; }
+.dokum-tablo { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.dokum-tablo th, .dokum-tablo td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+.dokum-tablo tr:last-child td { font-weight: 600; }
+.mini-form { display: grid; gap: 8px; }
+
+/* Kaza rehberi ekleri */
+.kusur .not { border-left: 3px solid var(--kismen); padding-left: 10px; }
+.soluk { color: var(--soluk); font-size: 0.88rem; }
+.madde > summary { cursor: pointer; display: grid; gap: 2px; }
+.madde-etiket { font-weight: 600; font-family: var(--f-sayi); }
+.madde-baslik { color: var(--soluk); font-size: 0.85rem; }
+.madde-neden { font-size: 0.92rem; }
+.madde-metni { padding-top: 8px; display: grid; gap: 8px; font-size: 0.92rem; }
+.bentler { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.bentler li { color: var(--soluk); }
+.bentler li.secili { color: var(--murekkep); background: var(--kismen-zemin); border-radius: 3px; padding: 2px 4px; }
+.madde-metni .kaynak { font-size: 0.78rem; color: var(--soluk); }
+.atif { color: var(--soluk); font-size: 0.85rem; }
+.adim { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.sure-karti a { color: var(--acil); }
+
+</style>
+<meta name="theme-color" content="#1b1c1e">
+<link rel="stylesheet" href="/tema/cerceve.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://zaferkaymak.av.tr/rehber/kaza/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="zaferkaymak.av.tr">
+<meta property="og:title" content="Trafik Kazası Rehberi">
+<meta property="og:description" content="Trafik kazasında kusur kimde görülebilir? İlgili KTK maddeleri, kaza yerinde yapılacaklar, sigorta başvurusu ve süreler; birkaç soruda.">
+<meta property="og:image" content="https://zaferkaymak.av.tr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://zaferkaymak.av.tr/rehber/kaza/">
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tema/yeni.css?v=a7115957">
+</head>
+<body>
+<header class="zu"><a class="gec" href="#main">İçeriğe geç</a><div><a class="ad" href="/">Av. Zafer Kaymak</a><button type="button" aria-expanded="false" aria-controls="site-menu" onclick="var a=this.closest('.zu').classList.toggle('ac');this.setAttribute('aria-expanded',a);this.textContent=a?'Kapat':'Menü'">Menü</button><nav id="site-menu" aria-label="Site"><a href="/makaleler/">Makaleler</a><a href="/kararlar/">Kararlar</a><a href="/mevzuat/">Kanunlar</a><a href="/hesaplama/">Hesaplamalar</a><a href="/#rehberler">Rehberler</a><a href="/#iletisim">İletişim</a></nav><form action="/arama/" method="get" role="search"><input type="search" name="q" placeholder="Sitede ara" aria-label="Sitede ara"></form></div></header>
+<header class="ust">
+  <div class="sarmal">
+    <nav class="yol-app" aria-label="Konum"><a href="/">Ana sayfa</a><span class="ayrac" aria-hidden="true">/</span><a href="/#rehberler">Rehberler</a><span class="ayrac" aria-hidden="true">/</span><span aria-current="page">Trafik kazası</span></nav>
+    <div class="ust-satir">
+      <h1>Kaza yaptım: kusur kimde, şimdi ne yapmalıyım?</h1>
+      
+    </div>
+    <p class="alt-baslik">Kazanın nasıl ve nerede olduğunu seçin; kusurun muhtemelen kimde görüleceğini, ilgili Karayolları Trafik Kanunu maddelerini, kaza yerinde ve sonrasında yapılacakları, sigorta başvurusunu ve süreleri görün. Cevaplarınız tarayıcınızda kalır, hiçbir yere gönderilmez. Ad, plaka veya iletişim bilgisi sormuyoruz.</p>
+    <nav class="sekmeler" aria-label="Site">
+      <a href="/">Ana sayfa</a>
+      <a href="/hesaplama/">Hesaplama araçları</a>
+      <a href="#akis" aria-current="page">Trafik kazası</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="sarmal">
+    <div class="akis" id="akis" aria-live="polite" data-ornek="0" data-yazdir="1"></div>
+  </div>
+</main>
+<footer>
+  <div class="sarmal">
+    <p>Bu sayfa genel bilgi verir; kişiye özel hukuki görüş ve kesin kusur tespiti değildir. Kapsam: karayolunda motorlu araçların karıştığı kazalar. İş kazası sayılan kazalar, raylı sistemler ve yurt dışındaki kazalar kapsam dışıdır.</p>
+    
+    <p>Hazırlayan: Av. Zafer Kaymak, Antalya Barosu.</p>
+  </div>
+</footer>
+<script>
+/*
+ * Kaza rehberinde gösterilen mevzuat metinleri. Metinler kelimesi kelimesine alınmıştır; "..." çıkarılan kısmı gösterir.
+ * Kaynak: mevzuat.gov.tr (Yargı PRO mevzuat aracıyla 15.10.2026'da alındı).
+ *   2918 sayılı Karayolları Trafik Kanunu: 12/2/2026 tarihli 7574 sayılı Kanunla yapılan değişiklikler işlenmiş metin.
+ *   ZMSS Genel Şartları: RG 14.05.2015, son değişiklik RG 12/6/2026-33278 (1/7/2026'da yürürlüğe girdi).
+ * Eski para cezası tutarları (ör. "1 800 000 lira") yeniden değerlendirildiği için gösterilmez; yalnızca 7574 sayılı
+ * Kanunla TL olarak yeniden yazılan cezalar, ilgili olduklarında gösterilir.
+ */
+(function (kok, f) { if (typeof module === "object" && module.exports) module.exports = f(); else kok.KAZA_MADDELER = f(); })(this, function () {
+  var KTK = "2918 sayılı Karayolları Trafik Kanunu", KTK_URL = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2918&MevzuatTur=1&MevzuatTertip=5";
+  var GS = "Karayolları Motorlu Araçlar Zorunlu Mali Sorumluluk Sigortası Genel Şartları", GS_URL = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20752&MevzuatTur=9&MevzuatTertip=5";
+  function k(no, baslik, bentler, giris, son) { return { id: "2918/m" + no, kaynak: KTK, url: KTK_URL, etiket: "KTK m." + no, baslik: baslik, giris: giris || "", bentler: bentler || {}, son: son || "" }; }
+  function g(no, baslik, bentler, giris, son) { return { id: "gs/" + no, kaynak: GS, url: GS_URL, etiket: "Genel Şartlar " + no, baslik: baslik, giris: giris || "", bentler: bentler || {}, son: son || "" }; }
+
+  var M = [
+    k(84, "Trafik kazalarında sürücü kusurlarının tespiti ve asli kusur sayılan haller", {
+      a: "Kırmızı ışıklı trafik işaretinde veya yetkili memurun dur işaretinde geçme,",
+      b: "Taşıt giremez trafik işareti bulunan karayoluna veya bölünmüş karayolunda karşı yönden gelen trafiğin kullandığı şerit, rampa ve bağlantı yollarına girme,",
+      c: "İkiden fazla şeritli taşıt yollarında, karşı yönden gelen trafiğin kullandığı şerit veya yol bölümüne girme,",
+      d: "Arkadan çarpma,",
+      e: "Geçme yasağı olan yerlerde geçme,",
+      f: "Doğrultu değiştirme manevralarını yanlış yapma,",
+      g: "Şeride tecavüz etme,",
+      h: "Kavşaklarda geçiş önceliğine uymama,",
+      i: "Kaplamanın dar olduğu yerlerde geçiş önceliğine uymama,",
+      j: "Manevraları düzenleyen genel şartlara uymama,",
+      k: "Yerleşim birimleri dışındaki karayolunun taşıt yolu üzerinde, zorunlu haller dışında park etme veya duraklama ve her durumda gerekli tedbirleri almama,",
+      l: "Park için ayrılmış yerlerde veya taşıt yolu dışında kurallara uygun olarak park edilmiş araçlara çarpma,"
+    }, "Araç sürücüleri trafik kazalarında;",
+      "Hallerinde asli kusurlu sayılırlar.\n\nAncak, kazada bu hareketlerden herhangi biri, kazaya karışan araç sürücülerinden birden fazlası tarafından yapılmış veya kaza bu hareketler dışında kurallarla, yasaklamalara, kısıtlamalara ve talimatlara uyulmaması nedenlerinden doğmuşsa, karayolunu kullananlar için kusur oranı yönetmelikte belirtilen esaslara göre tespit edilir."),
+
+    k(46, "Karayollarında trafiğin akışı", {
+      a: "Araçlarını, gidiş yönüne göre yolun sağından, çok şeritli yollarda ise yol ve trafik durumuna göre hızının gerektirdiği şeritten sürmek,",
+      b: "Şerit değiştirmeden önce gireceği şeritte sürülen araçların emniyetle geçişini beklemek,",
+      c: "Trafiği aksatacak veya tehlikeye sokacak şekilde şerit değiştirmemek,",
+      g: "Trafiği aksatacak veya tehlikeye sokacak şekilde ardı ardına birden fazla şerit değiştirmemek,",
+      h: "Tekyönlü karayollarında araçlarını ters istikamette sürmemek",
+      i: "Yerleşim yeri içerisinde bölünmüş karayollarında araçlarını ters istikamette sürmemek,",
+      j: "Otoyollarda veya yerleşim yeri dışındaki bölünmüş karayollarında araçlarını ters istikamette sürmemek,",
+      k: "Yaya yollarında araç sürmemek,"
+    }, "Karayollarında trafik sağdan akar.\n\nAksine bir işaret bulunmadıkça sürücüler: ...", "... zorundadırlar."),
+
+    k(47, "Trafik işaret ve kurallarına uyma zorunluluğu", {
+      a: "Trafiği düzenleme ve denetimle görevli trafik zabıtası veya özel kıyafetli veya işaret taşıyan diğer yetkili kişilerin uyarı ve işaretlerine,",
+      b: "Trafik ışıklarına,",
+      c: "Trafik işaret levhaları, cihazları ve yer işaretlemeleri ile belirtilen veya gösterilen hususlara,"
+    }, "Karayollarından faydalananlar aşağıdaki sıralamaya göre;",
+      "Uymak zorundadırlar.\n\n... Işıklı trafik işaretlerinden kırmızı renkli olanına uyma kuralını ihlal ederek trafik kazasına sebebiyet veren sürücülerin sürücü belgeleri altmış gün süre ile geri alınır. ..."),
+
+    k(48, "Alkol, uyuşturucu veya uyarıcı maddelerin etkisi altında araç sürme yasağı", {},
+      "Uyuşturucu veya uyarıcı maddeleri almış olan sürücüler ile alkollü olan sürücülerin karayolunda araç sürmeleri yasaktır.\n\n... Kişinin yaralanmalı veya ölümlü ya da kollukça müdahil olunan maddi hasarlı trafik kazasına karışması hâlinde, ikinci fıkrada belirtilen muayeneye tabi tutulması zorunludur. ...",
+      "... Hususi otomobil sürücüleri bakımından 0.50 promilin, diğer araç sürücüleri bakımından 0.20 promilin üzerinde alkollü olan sürücülerin trafik kazasına sebebiyet vermesi hâlinde, ayrıca Türk Ceza Kanununun ilgili hükümleri uygulanır."),
+
+    k(52, "Hızın gerekli şartlara uygunluğunu sağlamak", {
+      a: "Kavşaklara yaklaşırken, dönemeçlere girerken, tepe üstlerine yaklaşırken, dönemeçli yollarda ilerlerken, yaya geçitlerine, hemzemin geçitlere, tünellere, dar köprü ve menfezlere yaklaşırken, yapım ve onarım alanlarına girerken, hızlarını azaltmak,",
+      b: "Hızlarını, kullandıkları aracın yük ve teknik özelliğine, görüş, yol, hava ve trafik durumunun gerektirdiği şartlara uydurmak,",
+      c: "Diğer bir aracı izlerken yukarıdaki fıkrada belirlenen durumları göz önünde tutarak güvenli bir mesafe bırakmak,"
+    }, "Sürücüler:", "... Zorundadırlar."),
+
+    k(53, "Dönüş kuralları", {
+      "b4": "Dönüşe başlamadan, sağdan gelen taşıtlara ilk geçiş hakkını vermeye,",
+      "b5": "Dönüş sırasında, karşıdan gelen ve emniyetle durdurulamayacak kadar kavşağa yaklaşmış olan taşıtların geçmesini beklemeye,"
+    }, "Sağa ve sola dönecek olan sürücüler aşağıdaki kurallara uyarlar.\n\n... b) Sola dönüşlerde sürücüler; ...",
+      "... Zorunludurlar.\n\n... Sağa ve sola dönüşlerde, sürücüler kurallara uygun olarak geçiş yapan yayalara, varsa bisiklet yolundaki ve bisiklet şeridindeki bisiklet ve elektrikli skuter kullananlara ve sola dönüşlerde sağdan ve karşıdan gelen trafiğe ilk geçiş hakkını vermek zorundadırlar."),
+
+    k(54, "Geçme kural ve yasakları", {
+      "a3": "Geçeceği aracın hızı ile geçme esnasındaki kendi hızını da göz önüne alarak iki yönlü trafiğin kullanıldığı taşıt yollarında karşıdan gelen trafik dahil karayolunu kullananların tümü için tehlike veya engel olmadan geçme için kullanacağı şeridin yeteri kadar ilerisinin boş olması,",
+      "b": "Geçmenin yasak olduğu yerler; 1. Geçmenin herhangi bir trafik işaretiyle yasaklandığı yerlerde, 2. Görüş yetersizliği olan tepelerde ve dönemeçlerde, 3. Yaya ve okul geçitleri yaklaşımında, 4. Kavşaklarda, demiryolu geçitlerinde ve bunların yaklaşımında, 5. Gidiş ve geliş için birer şeridi bulunan iki yönlü trafiğin kullanıldığı köprü ve tünellerde, Sürücülerin önlerindeki bir aracı geçmeleri yasaktır."
+    }, "Sürücülerin geçme sırasında uymak zorunda oldukları kural ve yasaklar şunlardır:\n\na) Geçme kuralları: Sürücülerin önlerinde giden bir aracı geçmeleri için; ...",
+      "... Araçların sağından veya banketlerden yararlanmak suretiyle geçmek yasaktır."),
+
+    k(56, "Şerit izleme, gelen trafikle karşılaşma, araçlar arasındaki mesafe, yavaş sürme ve geçiş kolaylığı sağlama", {
+      "a": "Şerit izleme: 1. Sürücülerin; geçme, dönme, duraklama, durma ve park etme gibi haller dışında şerit değiştirmeleri veya iki şeridi birden kullanmaları, 2. Kavşaklara yaklaşırken, yerleşim yerleri dışında yüzelli metre, yerleşim yerlerinde ise otuz metre mesafe içinde ve kavşaklarda şerit değiştirmeleri, 3. Araçların cinsine ve hızına uygun olmayan şeritten gitmeleri, 4. İşaret vermeden şerit değiştirmeleri, Yasaktır.",
+      "b": "Gelen trafikle karşılaşma: Sürücüler; iki yönlü trafiğin kullanıldığı taşıt yollarında karşı yönden gelen araçların geçişini zorlaştıran bir durum varsa geçişi kolaylaştırmak için aracını sağ kenara yanaştırmaya, gerektiğinde sağa yanaşıp durmaya, Dağlık ve dik yokuşlu karayollarında karşılaşma halinde, çıkan araç için geçiş güç veya mümkün değilse, güvenli geçişi sağlamak üzere, inen araçlar, varsa önceden sığınma cebine girmeye, sığınma cebi yoksa sağ kenara yanaşıp durmaya, gerektiği hallerde geri gitmeye, Zorunludurlar.",
+      "c": "Araçlar arasındaki mesafe: Sürücüler önlerinde giden araçları yönetmelikte belirtilen güvenli ve yeterli bir mesafeden izlemek zorundadırlar.",
+      "d": "Yavaş sürme ve yavaşlama: Sürücülerin; araçlarını zorunlu bir neden olmadıkça, diğer araçların ilerleyişine engel olacak şekilde veya işaretle belirtilen hız sınırının çok altında sürmeleri, güvenlik nedeni veya verilen herhangi bir talimata uyulması dışında, başkalarını rahatsız edecek veya tehlikeye sokacak şekilde gereksiz ani yavaşlamaları yasaktır."
+    }, "Sürücüler aşağıdaki kurallara ve yasaklara uymak zorundadırlar."),
+
+    k(57, "Kavşaklarda geçiş hakkı", {
+      "a": "Kavşağa yaklaşan sürücüler kavşaktaki şartlara uyacak şekilde yavaşlamak, dikkatli olmak, geçiş hakkı olan araçların önce geçmesine imkan vermek zorundadırlar.",
+      "b": "Trafik zabıtası veya trafik işaret levhası veya ışıklı trafik işaret cihazları bulunmayan kavşaklarda; ... 4. Bölünmüş yola çıkan sürücüler bu yoldan geçen araçlara, 5. Tali yoldan anayola çıkan sürücüler anayoldan gelen araçlara, 6. Dönel kavşağa gelen sürücüler dönel kavşak içindeki araçlara, 7. Bir iz veya mülkten çıkan sürücüler, karayolundan gelen araçlara,",
+      "c": "Kavşak kollarının trafik yoğunluğu bakımından farklı oldukları işaretlerle belirlenmemiş ise; 1. Motorsuz araç sürücüleri motorlu araçlara, 2. Motorlu araçlardan soldaki sağdan gelen araca, Geçiş hakkını vermek zorundadırlar.",
+      "d": "Işıklı trafik işaretleri izin verse bile trafik akımı; kendisini kavşak içinde durmaya zorlayacak veya diğer doğrultudaki trafiğin geçişine engel olacak ise, sürücülerin kavşağa girmeleri yasaktır."
+    }, "Kavşaklarda aşağıdaki kurallar uygulanır."),
+
+    k(61, "Park etmenin yasak olduğu yerler ve haller", {}, "Taşıt yolu üzerinde; a) Duraklamanın yasaklandığı yerlerde, b) Park etmenin trafik işaretleri ile yasaklandığı yerlerde, c) Geçiş yolları önünde veya üzerinde, ... g) Kurallara uygun şekilde park etmiş araçların çıkmasına engel olacak yerlerde, ...", "Park etmek yasaktır."),
+
+    k(67, "Araç manevralarını düzenleyen kurallar", {
+      a: "Sürücülerin, park yapmış taşıtlar arasından çıkarken, duraklarken veya park yaparken taşıt yolunun sağına veya soluna yanaşırken, sağa veya sola dönerken, karayolunu kullananlar için tehlike doğurabilecek ve bunların hareketlerini zorlaştıracak şekilde davranmaları yasaktır.",
+      b: "Yönetmelikte belirtilen şartlar dışında geriye dönmek veya geriye gitmek yasaktır. İzin verilen hallerde bu manevraları yapacak sürücüler, karayolunu kullananlar için tehlike veya engel yaratmamak zorundadır.",
+      c: "Dönüşlerde veya şerit değiştirmelerde sürücülerin niyetlerini dönüş işaret ışıkları veya kol işareti ile açıkça ve yeterli şekilde belirtmesi, işaretlerin manevra süresince devam etmesi ve biter bitmez sona erdirilmesi zorunludur."
+    }, "Manevralarda aşağıdaki kurallar uygulanır."),
+
+    k(68, "Yayaların uyacakları kurallar", {
+      "b": "Taşıt yolunun karşı tarafına geçmek isteyen yayaların taşıt yolunu, yaya ve okul geçidi ile kavşak giriş ve çıkışları dışında herhangi bir yerden geçmeleri yasaktır. Yayalar, bu yerlerden geçerken; 1. Yaya ve okul geçitlerinin bulunduğu yerlerde, geçitte yayalar için ışıklı işaret varsa bu işaretlere uymak, 2. Geçitte yayalar için ışıklı işaret yoksa ve geçit sadece taşıt trafiği ışıklı işareti veya yetkili kişi tarafından yönetiliyorsa geçecekleri doğrultu açıldıktan sonra taşıt yoluna girmek, ... Zorundadırlar. Ancak, yüz metre kadar mesafede yaya geçidi veya kavşak bulunmayan yerlerde yayalar, taşıt trafiği için bir engel teşkil etmemek şartı ile ve yolu kontrol ederek kendi güvenliklerini sağladıktan sonra en kısa doğrultuda ve en kısa zamanda taşıt yolunu geçebilirler.",
+      "c": "Yaya yollarında, geçitlerde veya zorunlu hallerde taşıt yolu üzerinde bulunan yayaların, trafiği engelleyecek veya tehlikeye düşürecek şekilde davranışlarda bulunmaları veya buraları saygısızca kullanmaları yasaktır."
+    }, "Yayaların uyacakları kurallar aşağıda belirtilmiştir. ..."),
+
+    k(74, "Yayalara ilk geçiş hakkı verilmesi", {},
+      "Sürücüler, görevli bir kişi veya ışıklı trafik işareti bulunmayan ancak trafik işareti veya levhalarıyla belirlenmiş kavşak giriş ve çıkışları ile yaya veya okul geçitlerine yaklaşırken yavaşlamak, varsa buralardan geçen veya geçmek üzere bulunan yayalara durarak ilk geçiş hakkını vermek zorundadırlar."),
+
+    k(78, "Sürücülerin ve yolcuların koruyucu sistemleri kullanma zorunluluğu", {},
+      "Araçların sürülmesi sırasında sürücü ve yolcuların güvenliğine ilişkin olarak; a) Emniyet kemerinin, b) Koruma başlığı ve koruma gözlüğünün, c) Çocuk bağlama sisteminin, d) Yönetmelikte belirlenen diğer koruyucu sistemlerin, usulüne uygun olarak kullanılması zorunludur. ..."),
+
+    k(81, "Trafik kazalarına karışanlar ile ilgili kurallar", {
+      a: "Hareket halinde iseler trafik için ek bir tehlike yaratmayacak şekilde hemen durmak, kaza mahallinde trafik güvenliği için gereken tedbirleri almak,",
+      b: "Kazada ölen, yaralanan veya maddi hasar var ise bu kaza trafiği, can ve mal güvenliğini etkilemiyorsa, sorumluluğun saptanmasında yararlı olacak kanıt ve izler dahil, kaza yerindeki durumu değiştirmemek,",
+      c: "Kazaya karışan kişiler tarafından istendiği takdirde kimliğini, adresini, sürücü ve tescil belgesi ile sigorta poliçe tarih ve numarasını bildirmek ve göstermek,",
+      d: "Kazayı; yetkili ve görevli memurlara bildirmek, bunlar gelinceye kadar veya bunların iznini almadan kaza yerinden ayrılmamak,",
+      e: "Sürücüsü, mal sahibi veya ilgili kişilerin bulunmadığı sırada araç, eşya veya yüklere zarar veren sürücüler, zarar verdikleri araç, eşya veya mülkün sahibini veya ilgili kişileri bulmak, ilgilileri bulamadıkları takdirde durumu tespit etmek ve zarar verilen şey üzerine yazılı bilgi bırakmak, ilgili zabıtaya en kısa zamanda bilgi vermek,"
+    }, "Trafik kazalarına karışanlar:",
+      "Zorundadırlar.\n\nYalnız maddi hasar meydana gelen kazalarda, kazaya dahil kişilerin tümü, yetkili ve görevli kişinin gelmesine lüzum görmezlerse, bunu aralarında yazılı olarak saptamak suretiyle kaza yerinden ayrılabilirler.\n\nAnlaşma hali dışında maddi hasarlı, ölümlü veya yaralanmalı trafik kazalarında, zabıtanın iznini almadan zaruret dışında olay yerinden ayrılan veya birinci fıkranın (b) bendi hükümlerine uymayan sürücüler 46.000 Türk lirası idari para cezası ile cezalandırılır. Ölümlü veya yaralanmalı trafik kazalarında, zabıtanın iznini almadan zaruret dışında olay yerinden ayrılan sürücülere bir yıldan üç yıla kadar hapis cezası verilir. ..."),
+
+    k(82, "Trafik kazalarında yükümlülük", {
+      a: "Kaza yerinden geçmekte olan veya kazaya karışmış bulunan araçların sürücüleri kaza mahallinde ilk yardım önlemlerini almaya ve en yakın zabıtaya veya sağlık kuruluşuna haber vermeye ve yetkililerin talebi üzerine yaralıları en yakın sağlık kuruluşuna götürmeye,"
+    }, "Karayollarında meydana gelecek trafik kazalarına hemen el konmasını, ölü ve yaralıların taşınmasını veya yaralıların tedavisini veya sanıkların yakalanmasını sağlamak için,", "... Zorunludurlar."),
+
+    k(83, "Trafik kazalarına el koyma ve bilirkişilik", {},
+      "Trafik kazalarına; a) Adli yönden gereği yapılmak üzere mahalli genel zabıtaca, b) Kazanın oluş nedenlerini, iz ve delillerini belirleyerek trafik kaza tespit tutanağı düzenlemek üzere de trafik zabıtasınca el konulur. ...",
+      "Karayollarında meydana gelen ve yalnız maddi hasarla sonuçlanan trafik kazalarında tarafların anlaşması halinde ve fiil başka bir suç oluşturmuyorsa adli kovuşturma yapılmaz ... Trafik zabıtası, usul kanunlarına göre görevlendirilirse, trafik kazalarında bilirkişilik yapar."),
+
+    k(85, "İşleten ve araç işleticisinin bağlı olduğu teşebbüs sahibinin hukuki sorumluluğu", {},
+      "Bir motorlu aracın işletilmesi bir kimsenin ölümüne veya yaralanmasına yahut bir şeyin zarara uğramasına sebep olursa, motorlu aracın bir teşebbüsün unvanı veya işletme adı altında veya bu teşebbüs tarafından kesilen biletle işletilmesi halinde, motorlu aracın işleteni ve bağlı olduğu teşebbüsün sahibi, doğan zarardan müştereken ve müteselsilen sorumlu olurlar. ...",
+      "... İşleten ve araç işleticisi teşebbüsün sahibi, aracın sürücüsünün veya aracın kullanılmasına katılan yardımcı kişilerin kusurundan kendi kusuru gibi sorumludur."),
+
+    k(86, "İşletenin sorumluluktan kurtulması veya sorumluluğun azaltılması", {},
+      "İşleten veya araç işleticisinin bağlı olduğu teşebbüs sahibi, kendisinin veya eylemlerinden sorumlu tutulduğu kişilerin kusuru bulunmaksızın ve araçtaki bir bozukluk kazayı etkilemiş olmaksızın, kazanın bir mücbir sebepten veya zarar görenin veya bir üçüncü kişinin ağır kusurundan ileri geldiğini ispat ederse sorumluluktan kurtulur.",
+      "Sorumluluktan kurtulamayan işleten veya araç işleticisinin bağlı olduğu teşebbüs sahibi, kazanın oluşunda zarar görenin kusurunun bulunduğunu ispat ederse, hakim, durum ve şartlara göre tazminat miktarını indirebilir."),
+
+    k(97, "Doğrudan doğruya talep ve dava hakkı", {},
+      "Zarar görenin, zorunlu mali sorumluluk sigortasında öngörülen sınırlar içinde dava yoluna gitmeden önce ilgili sigorta kuruluşuna yazılı başvuruda bulunması gerekir. Sigorta kuruluşunun başvuru tarihinden itibaren en geç 15 gün içinde başvuruyu yazılı olarak cevaplamaması veya verilen cevabın talebi karşılamadığına ilişkin uyuşmazlık olması hâlinde, zarar gören dava açabilir veya 5684 sayılı Kanun çerçevesinde tahkime başvurabilir."),
+
+    k(109, "Zamanaşımı", {},
+      "Motorlu araç kazalarından doğan maddi zararların tazminine ilişkin talepler, zarar görenin, zararı ve tazminat yükümlüsünü öğrendiği tarihten başlayarak iki yıl ve herhalde, kaza gününden başlayarak on yıl içinde zamanaşımına uğrar.\n\nDava, cezayı gerektiren bir fiilden doğar ve ceza kanunu bu fiil için daha uzun bir zaman aşımı süresi öngörmüş bulunursa, bu süre, maddi tazminat talepleri için de geçerlidir. ..."),
+
+    g("A.2/b", "Tanımlar: karayolu", {}, "Karayolu: 2918 sayılı Karayolları Trafik Kanununa göre karayolu sayılan alanlar ve diğer alanlardan genel trafiğe açık yerler ile karayoluyla trafik bağlantısı olan yerler,"),
+    g("A.5/a", "Maddi zararlar teminatı (değer kaybı dahil)", {},
+      "Maddi Zararlar Teminatı: Hak sahibinin bu Genel Şartlarda tanımlanan ve zarar gören araçta meydana gelen değer kaybı dahil doğrudan malları üzerindeki azalmadır. ... Bu teminat kapsamında araç hasarı için başvuruda bulunan hak sahibi, değer kaybı talebinde de bulunmuş kabul edilir."),
+    g("A.6", "Teminat dışında kalan haller", {
+      b: "Hak sahibinin kendi kusuruna denk gelen tazminat talepleri,",
+      f: "Manevi tazminat talepleri,",
+      "ğ": "Sigortalının aracına veya bu araç vasıtasıyla çekilen römorklara ve yarı römorklara veya çekilen araçlara gelecek zararlar nedeniyle ileri sürülecek talepler,"
+    }, "Aşağıdaki haller sigorta teminatı dışındadır:"),
+    g("B.1", "Rizikonun gerçekleşmesi halinde sigortalının yükümlülükleri", {
+      a: "Bu sözleşmeye göre, sorumluluğunu gerektirecek bir olayı, haberdar olduğu andan itibaren on gün içinde sigortacıya ihbar etmek, kendisine yöneltilen istemi ise, derhâl sigortacıya bildirmek,",
+      e: "Maddi hasarlı trafik kazalarında motorlu aracı tutanak düzenlemek üzere güvenli bir yere çekmek."
+    }, "Sigortalı, rizikonun gerçekleşmesi halinde aşağıdaki hususları yerine getirmekle yükümlüdür:"),
+    g("B.2", "Tazminat ve giderlerin ödenmesi", {
+      "2.1": "Sigortacı; hak sahibinin, kaza veya zararın tespit edilebilmesi için bu Genel Şartların Ek-6'sında yer alan gerekli tüm belgeleri sigortacının merkez veya şubelerinden birine ilettiği tarihten itibaren sekiz işgünü içinde tazminatı hak sahibine öder. ...",
+      "2.2": "Hak sahibi aracının, dilediği onarım merkezinde onarılmasını talep edebilir. ..."
+    }, "... Ancak sigortacının yazılı izni olmadıkça, sigortalı tazminat talebini kısmen veya tamamen kabule yetkili olmadığı gibi zarar görenlere herhangi bir tazminat ödemesinde de bulunamaz."),
+    g("B.4", "Zarar görenlerin haklarının saklı tutulması ve sigortacının sigortalıya rücu hakkı", {
+      c: "Aracın, uyuşturucu madde veya ilgili mevzuatta belirlenen seviyenin üzerinde alkollü içki almış kişilerce veya aynı mevzuatta alkollü içki alamayacağı belirtilen kişilerce alkollü içki alınmak suretiyle kullanılması sırasında meydana gelen zararlar,",
+      f: "Trafik kazalarında sigortalının veya eylemlerinden sorumlu olduğu kişilerin, can güvenliği nedeniyle uzaklaşma hali ile bedeni hasara neden olan trafik kazalarında tedavi veya yardım amaçlı sağlık kuruluşuna gitme gibi zorunlu haller hariç olmak üzere, olay yerini terk etmesi veya kaza tutanağı, alkol raporu ve benzeri kazanın oluş koşullarına ilişkin gereken belgelerin düzenlenmesi yükümlülüğüne aykırı davranması halinde,"
+    }, "Sigorta sözleşmesinden veya sigorta sözleşmesine ilişkin kanun hükümlerinden doğan ve tazminat yükümlülüğünün kaldırılması veya miktarının azaltılması sonucunu doğuran haller zarar görene karşı ileri sürülemez.\n\n... Sigortalıya başlıca şu nedenlerle rücu edilir: ..."),
+    g("C.7", "Sigortacıya başvuru ve yetkili mahkeme", {},
+      "Zarar görenin, zorunlu mali sorumluluk sigortasında öngörülen sınırlar içinde dava yoluna gitmeden önce bu Genel Şartların Ek-6'sında belirtilen tazminat ödemelerinde istenecek belgelerin tamamı ile birlikte ilgili sigortacıya yazılı başvuruda bulunması gerekir.",
+      "Sigortacının başvuru tarihinden itibaren en geç onbeş gün içinde başvuruyu yazılı olarak cevaplamaması veya verilen cevabın talebi kısmen veya tamamen karşılamadığına ilişkin uyuşmazlık olması hâlinde ya da tazminat tutarında anlaşma sağlanamadığı hallerde sigortacının merkez veya şubesinin veya sigorta sözleşmesini yapan acentenin bulunduğu yer mahkemelerinde, kazanın meydana geldiği yer mahkemesinde ya da zarar görenin ikametgâhının bulunduğu yer mahkemesinde dava açılabileceği gibi uyuşmazlığın çözümü için Sigorta Tahkim Komisyonuna da başvurulabilir.")
+  ];
+  var dizin = {}; M.forEach(function (m) { dizin[m.id] = m; });
+  return { liste: M, getir: function (id) { return dizin[id] || null; }, alinma: "2026-10-15" };
+});
+
+</script>
+<script>
+/*
+ * "Kaza yaptım" rehberi: kural katmanı (tarayıcıda window.Kaza, Node'da module.exports).
+ * Girdi: kişinin anlattığı kaza oluşu, yeri, sonucu ve ek etkenler. Çıktı: muhtemel kusur durumu, ilgili KTK ve Genel Şartlar
+ * hükümleri, kaza yerinde ve sonrasında yapılacaklar, sigorta başvurusu, zamanaşımı.
+ * Kesin kusur oranı vermez: kusuru trafik kazası tespit tutanağı, bilirkişi ve mahkeme belirler. Burada yalnızca anlatılan oluşun
+ * kanunda nereye denk geldiği gösterilir.
+ */
+(function (kok, f) { if (typeof module === "object" && module.exports) module.exports = f(); else kok.Kaza = f(); })(this, function () {
+  var SURUM = "kaza-rehberi.v1";
+
+  // Her kaza türü için alt durumlar. agirlik: kişinin kendi bakış açısından kusurun ağırlığı (siz | karsi | paylasimli | belirsiz).
+  // asli: KTK m.84'te sayılan bent (varsa); kimin hareketi olduğu agirlik'ten anlaşılır. d: dayanaklar [madde id, bent | null, neden].
+  var TURLER = [
+    { id: "arkadan", ad: "Arkadan çarpma", aciklama: "Aynı yönde giden iki araçtan biri diğerine arkadan çarptı",
+      soru: "Hangisi oldu?", alt: [
+        { id: "ben_carptim", metin: "Önümdeki araca arkadan çarptım", agirlik: "siz", asli: "d",
+          d: [["2918/m84", "d", "Arkadan çarpma asli kusur hâlleri arasında sayılıyor."], ["2918/m56", "c", "Öndeki aracı güvenli mesafeden izleme yükümlülüğü."], ["2918/m52", "c", "Hızı koşullara uydurma ve güvenli mesafe bırakma."]] },
+        { id: "bana_carpildi", metin: "Arkamdaki araç bana arkadan çarptı", agirlik: "karsi", asli: "d",
+          d: [["2918/m84", "d", "Arkadan çarpma asli kusur hâlleri arasında sayılıyor."], ["2918/m56", "c", "Arkadaki sürücünün güvenli mesafe yükümlülüğü."]] }
+      ] },
+    { id: "kirmizi", ad: "Işıklı kavşakta çarpışma", aciklama: "Trafik ışığı olan bir kavşakta veya yaya geçidinde",
+      soru: "Kırmızı ışıkta kim geçti?", alt: [
+        { id: "ben", metin: "Ben kırmızıda geçtim", agirlik: "siz", asli: "a",
+          d: [["2918/m84", "a", "Kırmızı ışıkta geçme asli kusur hâlleri arasında sayılıyor."], ["2918/m47", "b", "Trafik ışıklarına uyma zorunluluğu; kırmızıda geçerek kazaya sebep olan sürücünün belgesi 60 gün geri alınır."]] },
+        { id: "karsi", metin: "Karşı taraf kırmızıda geçti", agirlik: "karsi", asli: "a",
+          d: [["2918/m84", "a", "Kırmızı ışıkta geçme asli kusur hâlleri arasında sayılıyor."], ["2918/m47", "b", "Trafik ışıklarına uyma zorunluluğu."]] },
+        { id: "ikimiz", metin: "İkimiz de kırmızıda veya sarıda geçmiş olabiliriz", agirlik: "paylasimli", asli: "a",
+          d: [["2918/m84", "a", "Aynı asli kusur hareketini birden fazla sürücü yaptıysa oran yönetmelikteki esaslara göre belirlenir (son fıkra)."], ["2918/m57", "d", "Işık izin verse bile kavşak tıkalıysa kavşağa girme yasağı."]] },
+        { id: "bilmiyorum", metin: "Kimin kırmızıda geçtiği belli değil", agirlik: "belirsiz", asli: null,
+          d: [["2918/m84", "a", "Kırmızıda geçen sürücü asli kusurlu sayılır; kimin geçtiği tanık, kamera veya kavşak kaydıyla belirlenir."], ["2918/m47", "b", "Trafik ışıklarına uyma zorunluluğu."]] }
+      ] },
+    { id: "kavsak", ad: "Işıksız kavşakta çarpışma", aciklama: "Levhalı, dönel (göbekli) veya işaretsiz kavşak; otopark ya da site çıkışı",
+      soru: "Kavşakta durum neydi?", alt: [
+        { id: "levha_ben", metin: "Benim yönümde DUR veya YOL VER levhası vardı ya da ben ara yoldan ana yola çıkıyordum", agirlik: "siz", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama asli kusur hâlleri arasında."], ["2918/m47", "c", "Trafik levhalarına uyma zorunluluğu."], ["2918/m57", "b", "Tali yoldan anayola çıkan, anayoldan gelene geçiş hakkı verir (b-5)."]] },
+        { id: "levha_karsi", metin: "Karşı tarafın yönünde DUR veya YOL VER levhası vardı ya da o ara yoldan çıkıyordu", agirlik: "karsi", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama asli kusur hâlleri arasında."], ["2918/m57", "b", "Tali yoldan anayola çıkan, anayoldan gelene geçiş hakkı verir (b-5)."]] },
+        { id: "donel_ben", metin: "Dönel kavşağa (göbeğe) ben giriyordum, o içerideydi", agirlik: "siz", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."], ["2918/m57", "b", "Dönel kavşağa gelen, içerideki araçlara geçiş hakkı verir (b-6)."], ["2918/m53", null, "Dönel kavşakta dönüş kuralları."]] },
+        { id: "donel_karsi", metin: "Dönel kavşağa o giriyordu, ben içerideydim", agirlik: "karsi", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."], ["2918/m57", "b", "Dönel kavşağa gelen, içerideki araçlara geçiş hakkı verir (b-6)."]] },
+        { id: "sag_karsi", metin: "İşaretsiz kavşakta o benim sağımdan geldi", agirlik: "siz", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."], ["2918/m57", "c", "İşaretsiz kavşakta soldaki, sağdan gelene geçiş hakkı verir (c-2)."]] },
+        { id: "sag_ben", metin: "İşaretsiz kavşakta ben onun sağından geldim", agirlik: "karsi", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."], ["2918/m57", "c", "İşaretsiz kavşakta soldaki, sağdan gelene geçiş hakkı verir (c-2)."]] },
+        { id: "sola_ben", metin: "Ben sola dönerken karşıdan düz gelen araçla çarpıştım", agirlik: "siz", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."], ["2918/m53", "b5", "Sola dönen, karşıdan gelen ve duramayacak kadar yaklaşmış taşıtların geçmesini bekler."]] },
+        { id: "sola_karsi", metin: "O sola dönerken ben karşıdan düz geliyordum", agirlik: "karsi", asli: "h",
+          d: [["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."], ["2918/m53", "b5", "Sola dönen, karşıdan gelen ve duramayacak kadar yaklaşmış taşıtların geçmesini bekler."]] },
+        { id: "mulk_ben", metin: "Ben bir otoparktan, siteden, benzinlikten veya toprak yoldan çıkıyordum", agirlik: "siz", asli: "h",
+          d: [["2918/m57", "b", "Bir iz veya mülkten çıkan sürücü, karayolundan gelen araçlara geçiş hakkı verir (b-7)."], ["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."]] },
+        { id: "mulk_karsi", metin: "O bir otoparktan, siteden, benzinlikten veya toprak yoldan çıkıyordu", agirlik: "karsi", asli: "h",
+          d: [["2918/m57", "b", "Bir iz veya mülkten çıkan sürücü, karayolundan gelen araçlara geçiş hakkı verir (b-7)."], ["2918/m84", "h", "Kavşakta geçiş önceliğine uymama."]] },
+        { id: "bilmiyorum", metin: "Hiçbiri uymuyor veya emin değilim", agirlik: "belirsiz", asli: null,
+          d: [["2918/m57", null, "Kavşaklarda geçiş hakkı kuralları."], ["2918/m84", "h", "Kavşakta geçiş önceliğine uymayan sürücü asli kusurlu sayılır."]] }
+      ] },
+    { id: "serit", ad: "Şerit değiştirirken yandan çarpışma", aciklama: "Aynı yönde giderken biri şerit değiştirdi veya şeridin dışına taştı",
+      soru: "Şerit değiştiren veya şeridinden taşan kimdi?", alt: [
+        { id: "ben", metin: "Ben şerit değiştirdim veya şeridimden taştım", agirlik: "siz", asli: "f",
+          d: [["2918/m84", "f", "Doğrultu değiştirme manevrasını yanlış yapma."], ["2918/m84", "g", "Şeride tecavüz etme."], ["2918/m46", "b", "Şerit değiştirmeden önce o şeritteki araçların geçişini bekleme."], ["2918/m56", "a", "Şerit izleme; kavşağa yakın ve işaret vermeden şerit değiştirme yasağı."], ["2918/m67", "c", "Sinyal verme zorunluluğu."]] },
+        { id: "karsi", metin: "Karşı taraf şerit değiştirdi veya şeridinden taştı", agirlik: "karsi", asli: "f",
+          d: [["2918/m84", "f", "Doğrultu değiştirme manevrasını yanlış yapma."], ["2918/m84", "g", "Şeride tecavüz etme."], ["2918/m46", "b", "Şerit değiştirmeden önce o şeritteki araçların geçişini bekleme."], ["2918/m56", "a", "Şerit izleme kuralları."]] },
+        { id: "ikimiz", metin: "İkimiz aynı anda aynı şeride girdik", agirlik: "paylasimli", asli: "f",
+          d: [["2918/m84", "f", "Aynı asli kusur hareketini iki sürücü yaptıysa oran yönetmelikteki esaslara göre belirlenir (son fıkra)."], ["2918/m46", "b", "Şerit değiştirmeden önce o şeritteki araçların geçişini bekleme."], ["2918/m67", "c", "Sinyal verme zorunluluğu."]] },
+        { id: "bilmiyorum", metin: "Emin değilim", agirlik: "belirsiz", asli: null,
+          d: [["2918/m84", "f", "Şerit değiştiren veya şeride tecavüz eden sürücü asli kusurlu sayılır; kimin değiştirdiği hasar yerleri ve tanıkla anlaşılır."], ["2918/m46", "b", "Şerit değiştirme kuralı."]] }
+      ] },
+    { id: "karsi_yon", ad: "Karşıdan gelen araçla çarpışma", aciklama: "Sollama, karşı şeride geçme, ters yöne girme veya dar yolda karşılaşma",
+      soru: "Hangisi oldu?", alt: [
+        { id: "sollama_ben", metin: "Ben sollama yaparken karşıdan gelen araçla çarpıştım", agirlik: "siz", asli: "e",
+          d: [["2918/m84", "e", "Geçme yasağı olan yerde geçme asli kusur sayılır."], ["2918/m54", "a3", "Geçme için karşı şeridin yeterince boş olması şartı."], ["2918/m54", "b", "Geçmenin yasak olduğu yerler (tepe, dönemeç, kavşak, yaya geçidi yaklaşımı vb.)."]] },
+        { id: "sollama_karsi", metin: "Karşıdan gelen araç sollama yaparken bana çarptı", agirlik: "karsi", asli: "e",
+          d: [["2918/m84", "e", "Geçme yasağı olan yerde geçme."], ["2918/m54", "a3", "Geçme için karşı şeridin yeterince boş olması şartı."]] },
+        { id: "serit_ben", metin: "Ben karşı yönün şeridine geçtim veya ters yöne girdim", agirlik: "siz", asli: "c",
+          d: [["2918/m84", "c", "Karşı yönden gelen trafiğin şeridine girme."], ["2918/m84", "b", "Bölünmüş yolda karşı yön şeridine veya taşıt giremez yola girme."], ["2918/m46", "a", "Trafik sağdan akar; ters yönde sürme yasağı (h, i, j)."]] },
+        { id: "serit_karsi", metin: "Karşı taraf benim şeridime geçti veya ters yöne girdi", agirlik: "karsi", asli: "c",
+          d: [["2918/m84", "c", "Karşı yönden gelen trafiğin şeridine girme."], ["2918/m84", "b", "Bölünmüş yolda karşı yön şeridine veya taşıt giremez yola girme."], ["2918/m46", "a", "Trafik sağdan akar."]] },
+        { id: "dar_yol", metin: "Dar yolda, köprüde veya yokuşta karşılaştık, ikimiz de geçmeye çalıştık", agirlik: "belirsiz", asli: "i",
+          d: [["2918/m84", "i", "Kaplamanın dar olduğu yerlerde geçiş önceliğine uymayan asli kusurlu sayılır."], ["2918/m56", "b", "Karşılaşmada sağa yanaşma; dik yokuşta inen aracın çıkana yol vermesi."]] }
+      ] },
+    { id: "park", ad: "Park halindeki araç", aciklama: "Park etmiş veya duran bir araca çarpma",
+      soru: "Hangisi oldu?", alt: [
+        { id: "ben_uygun", metin: "Kurallara uygun park etmiş bir araca çarptım", agirlik: "siz", asli: "l",
+          d: [["2918/m84", "l", "Park yerinde veya kurallara uygun park edilmiş araca çarpma asli kusur sayılır."], ["2918/m81", "e", "Araç sahibi yoksa onu bulma, bulamazsanız yazılı bilgi bırakma ve polise bildirme."]] },
+        { id: "bana_uygun", metin: "Kurallara uygun park ettiğim aracıma çarpıldı", agirlik: "karsi", asli: "l",
+          d: [["2918/m84", "l", "Park yerinde veya kurallara uygun park edilmiş araca çarpma asli kusur sayılır."], ["2918/m81", "e", "Çarpan sürücünün sizi bulma veya yazılı bilgi bırakma yükümlülüğü."]] },
+        { id: "ben_yasak", metin: "Yasak bir yerde (yol üstü, kavşak, geçiş yolu önü) park etmiş araca çarptım", agirlik: "paylasimli", asli: null,
+          d: [["2918/m61", null, "Park etmenin yasak olduğu yerler."], ["2918/m84", "l", "m.84/l yalnızca kurallara uygun park edilmiş araca çarpmayı sayar; kurala aykırı parkta oran yönetmelik esaslarına göre belirlenir (son fıkra)."], ["2918/m52", "b", "Çarpan sürücünün hızını yol ve görüş koşullarına uydurma yükümlülüğü."]] },
+        { id: "bana_yasak", metin: "Yasak bir yerde park ettiğim aracıma çarpıldı", agirlik: "paylasimli", asli: null,
+          d: [["2918/m61", null, "Park etmenin yasak olduğu yerler."], ["2918/m84", "l", "m.84/l yalnızca kurallara uygun park edilmiş araca çarpmayı sayar."], ["2918/m52", "b", "Çarpan sürücünün dikkat ve hız yükümlülüğü."]] },
+        { id: "ben_yoldisi", metin: "Şehir dışında yolun üstünde tedbirsiz (üçgen, dörtlü yok) duran araca çarptım", agirlik: "karsi", asli: "k",
+          d: [["2918/m84", "k", "Yerleşim dışında taşıt yolunda park etme, duraklama veya tedbir almama asli kusur sayılır."], ["2918/m52", "b", "Çarpan sürücünün hızını görüş koşullarına uydurma yükümlülüğü."]] },
+        { id: "bana_yoldisi", metin: "Şehir dışında yolun üstünde durmak zorunda kaldım, tedbir alamadım ve bana çarpıldı", agirlik: "siz", asli: "k",
+          d: [["2918/m84", "k", "Zorunlu hâlde durulsa bile \"her durumda gerekli tedbirleri almama\" asli kusur sayılır."], ["2918/m52", "b", "Çarpan sürücünün hızını görüş koşullarına uydurma yükümlülüğü."]] }
+      ] },
+    { id: "manevra", ad: "Geri manevra veya park yerinden çıkış", aciklama: "Geri giderken, park ederken, park yerinden çıkarken, U dönüşü yaparken",
+      soru: "Manevrayı kim yapıyordu?", alt: [
+        { id: "ben", metin: "Ben manevra yapıyordum", agirlik: "siz", asli: "j",
+          d: [["2918/m84", "j", "Manevraları düzenleyen genel şartlara uymama asli kusur sayılır."], ["2918/m67", "a", "Park yerinden çıkarken veya yanaşırken başkalarını tehlikeye sokmama."], ["2918/m67", "b", "Geri gitme ve geri dönme yasağı ile şartları."]] },
+        { id: "karsi", metin: "Karşı taraf manevra yapıyordu", agirlik: "karsi", asli: "j",
+          d: [["2918/m84", "j", "Manevraları düzenleyen genel şartlara uymama asli kusur sayılır."], ["2918/m67", "a", "Park yerinden çıkarken veya yanaşırken başkalarını tehlikeye sokmama."], ["2918/m67", "b", "Geri gitme ve geri dönme yasağı ile şartları."]] },
+        { id: "ikimiz", metin: "İkimiz de manevra yapıyorduk (ör. otoparkta ikimiz de geri gidiyorduk)", agirlik: "paylasimli", asli: "j",
+          d: [["2918/m84", "j", "Aynı asli kusur hareketini iki sürücü yaptıysa oran yönetmelikteki esaslara göre belirlenir (son fıkra)."], ["2918/m67", "b", "Geri gitme şartları."]] }
+      ] },
+    { id: "yaya", ad: "Yayaya çarpma", aciklama: "Bir yayanın karıştığı kaza (siz sürücü veya yaya olabilirsiniz)",
+      soru: "Yaya nereden geçiyordu?", rolSor: true, alt: [
+        { id: "gecit", metin: "Işıksız yaya geçidinden (zebra) geçiyordu", agirlik: "surucu",
+          d: [["2918/m74", null, "Sürücü yaya geçidine yaklaşırken yavaşlar ve geçen yayaya durarak ilk geçiş hakkı verir."], ["2918/m52", "a", "Yaya geçidine yaklaşırken hız azaltma."]] },
+        { id: "isik_arac_kirmizi", metin: "Işıklı geçitte araç kırmızıdaydı, yayaya yeşil yanıyordu", agirlik: "surucu", asli: "a",
+          d: [["2918/m84", "a", "Kırmızı ışıkta geçme asli kusur hâlleri arasında."], ["2918/m47", "b", "Trafik ışıklarına uyma zorunluluğu."]] },
+        { id: "isik_yaya_kirmizi", metin: "Işıklı geçitte yayaya kırmızı yanıyordu", agirlik: "yaya",
+          d: [["2918/m68", "b", "Yaya, geçitteki ışıklı işarete uymak zorundadır."], ["2918/m86", null, "Zarar görenin kusuru: ağır kusurda işleten sorumluluktan kurtulabilir, değilse tazminat indirilebilir."], ["2918/m85", null, "İşletenin sorumluluğu kusura bağlı değildir."]] },
+        { id: "gecit_disi_yakin", metin: "Geçit dışından geçiyordu; yakında (100 metre kadar) geçit veya kavşak vardı", agirlik: "paylasimli",
+          d: [["2918/m68", "b", "Yaya geçit veya kavşak dışından geçemez; 100 metre içinde geçit yoksa kontrol ederek geçebilir."], ["2918/m52", "b", "Sürücünün hızını görüş ve trafik durumuna uydurma yükümlülüğü."], ["2918/m86", null, "Zarar görenin kusuru tazminatın indirilmesine yol açabilir."]] },
+        { id: "gecit_disi_uzak", metin: "Geçit dışından geçiyordu; yakında geçit veya kavşak yoktu", agirlik: "belirsiz",
+          d: [["2918/m68", "b", "100 metre içinde geçit yoksa yaya, trafiğe engel olmamak ve kontrol etmek şartıyla geçebilir."], ["2918/m52", "b", "Sürücünün hızını görüş ve trafik durumuna uydurma yükümlülüğü."]] },
+        { id: "kaldirim", metin: "Kaldırımda veya yaya yolundaydı", agirlik: "surucu",
+          d: [["2918/m46", "k", "Yaya yollarında araç sürme yasağı."], ["2918/m52", "b", "Hızı koşullara uydurma."]] }
+      ] },
+    { id: "tek", ad: "Tek araçlı kaza", aciklama: "Bariyere, direğe çarpma, yoldan çıkma, devrilme; başka araç yok",
+      soru: "Kazaya ne yol açtı?", alt: [
+        { id: "kendim", metin: "Kontrolü kaybettim (hız, kaygan yol, dikkat dağınıklığı)", agirlik: "siz",
+          d: [["2918/m52", "b", "Hızı yol, hava ve görüş koşullarına uydurma yükümlülüğü."], ["gs/A.6", "ğ", "Sürücünün kendi aracındaki hasar trafik sigortasının kapsamı dışında."]] },
+        { id: "yol", metin: "Yoldaki bir bozukluk, çukur veya işaretsiz çalışma", agirlik: "belirsiz",
+          d: [["2918/m52", "b", "Hızı yol koşullarına uydurma yükümlülüğü sürücüde kalır."], ["gs/A.6", "ğ", "Sürücünün kendi aracındaki hasar trafik sigortasının kapsamı dışında."]] },
+        { id: "kacinma", metin: "Önüme çıkan bir araçtan kaçarken (o araç durmadı)", agirlik: "karsi",
+          d: [["2918/m85", null, "Temas olmasa da bir motorlu aracın işletilmesi zarara sebep olduysa işleten sorumluluğu gündeme gelebilir."], ["2918/m81", "d", "Kazaya karışanların polis gelmeden ayrılmama yükümlülüğü."]] }
+      ] },
+    { id: "diger", ad: "Hiçbiri veya emin değilim", aciklama: "Kazanın nasıl olduğunu tam bilmiyorum",
+      soru: null, alt: [{ id: "bilmiyorum", metin: "", agirlik: "belirsiz", asli: null, d: [["2918/m84", null, "Kanunda asli kusur sayılan hâllerin tam listesi."]] }] }
+  ];
+
+  var KONUMLAR = [
+    ["sehir_ici", "Şehir içinde, cadde veya sokakta"],
+    ["sehir_disi", "Şehir dışında, şehirlerarası yolda"],
+    ["bolunmus", "Otoyolda veya bölünmüş yolda"],
+    ["otopark", "Otoparkta, site içinde veya benzinlikte"]
+  ];
+  var EKLER = [
+    ["karsi_hiz", "Karşı taraf çok hızlıydı"], ["karsi_sinyal", "Karşı taraf sinyal vermedi"], ["karsi_alkol", "Karşı taraf alkollüydü"],
+    ["karsi_telefon", "Karşı taraf telefonla meşguldü veya dikkatsizdi"], ["karsi_kacti", "Karşı taraf kaza yerinden ayrıldı"],
+    ["ben_hiz", "Ben hızlıydım"], ["ben_alkol", "Ben alkol almıştım"], ["ben_kemer", "Emniyet kemerim takılı değildi (ya da kask takmıyordum)"], ["ben_ehliyet", "Ehliyetim yoktu veya geçersizdi"]
+  ];
+
+  function tur(id) { return TURLER.filter(function (t) { return t.id === id; })[0] || null; }
+  function altBul(t, id) { return t ? t.alt.filter(function (a) { return a.id === id; })[0] || null : null; }
+  function var_(c, e) { return (c.ek || []).indexOf(e) >= 0; }
+  function yilEkle(iso, y) { var p = iso.split("-").map(Number), d = new Date(Date.UTC(p[0] + y, p[1] - 1, p[2]));
+    if (d.getUTCDate() !== p[2]) d = new Date(Date.UTC(p[0] + y, p[1], 0)); return d.toISOString().slice(0, 10); }
+  function trTarih(iso) { var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+
+  // Kişinin rolü yaya türünde ayrıca sorulur: "surucu" | "yaya". Diğer türlerde kişi araç sürücüsüdür (ya da araçtaki kişi).
+  function kusurBelirle(c) {
+    var t = tur(c.tur), a = altBul(t, c.alt) || (t && t.alt.length === 1 ? t.alt[0] : null);
+    if (!t || !a) return { agirlik: "belirsiz", asli: null, dayanaklar: [["2918/m84", null, "Kanunda asli kusur sayılan hâller."]], notlar: [], tur: t, alt: a };
+    var ag = a.agirlik;
+    if (ag === "surucu") ag = c.rol === "yaya" ? "karsi" : "siz";
+    else if (ag === "yaya") ag = c.rol === "yaya" ? "siz" : "karsi";
+    var notlar = [], d = a.d.slice();
+    // Konuma bağlı ekler
+    if (t.id === "serit" && c.konum !== "otopark") notlar.push("Kavşağa yaklaşırken (şehir içinde 30, şehir dışında 150 metre içinde) ve kavşak içinde şerit değiştirmek ayrıca yasaktır (m.56/a-2).");
+    if (c.konum === "otopark") { notlar.push("Genel trafiğe açık otoparklar, site yolları ve benzinlikler de karayolu sayılır; trafik kuralları ve trafik sigortası burada da uygulanır (Genel Şartlar A.2/b). Trafiğe tamamen kapalı özel alanlarda farklı değerlendirme gündeme gelebilir."); d.push(["gs/A.2/b", null, "Karayolu tanımı: genel trafiğe açık yerler dahil."]); }
+    if (t.id === "karsi_yon" && c.konum === "bolunmus" && /serit/.test(a.id)) notlar.push("Bölünmüş yolda karşı yön şeridine girmek m.84/b'de ayrıca asli kusur sayılır; otoyolda ters yönde sürmek ayrıca ağır idari yaptırıma bağlıdır (m.46/j).");
+    // Ek etkenler: ağırlığı değiştirmez, tartışma notu ekler
+    var karsiEk = ["karsi_hiz", "karsi_sinyal", "karsi_alkol", "karsi_telefon"].filter(function (e) { return var_(c, e); });
+    var benEk = ["ben_hiz", "ben_alkol"].filter(function (e) { return var_(c, e); });
+    var tartisma = false;
+    if (ag === "siz" && karsiEk.length) { tartisma = true; notlar.push("Karşı tarafın da kurala aykırı hareketi kazaya katkıda bulunduysa kusur paylaştırılabilir. Kanuna göre kaza asli kusur hâlleri dışındaki kurallara uyulmamasından da doğmuşsa oran yönetmelikteki esaslara göre belirlenir (m.84 son fıkra). Bunu ispat etmeniz gerekir: kamera kaydı, tanık, fren izi."); }
+    if (ag === "karsi" && benEk.length) { tartisma = true; notlar.push("Sizin de kurala aykırı hareketiniz kazaya katkıda bulunduysa kusurun bir kısmı size verilebilir; bu kısım için sigortadan ödeme yapılmaz (Genel Şartlar A.6/b)."); }
+    if (var_(c, "karsi_sinyal")) d.push(["2918/m67", "c", "Dönüşte ve şerit değiştirmede sinyal verme zorunluluğu."]);
+    if (var_(c, "karsi_hiz") || var_(c, "ben_hiz")) d.push(["2918/m52", "b", "Hızı yol, görüş ve trafik koşullarına uydurma."]);
+    if (var_(c, "karsi_alkol") || var_(c, "ben_alkol")) d.push(["2918/m48", null, "Alkollü araç sürme yasağı; kazada alkol muayenesi zorunlu."]);
+    if (var_(c, "ben_kemer")) { d.push(["2918/m78", null, "Emniyet kemeri ve kask kullanma zorunluluğu."]); notlar.push("Kemer veya kask kullanmamak kazanın oluşundaki kusuru değiştirmez; ancak yaralanmanın ağırlaşmasına katkı olarak değerlendirilirse tazminattan indirim gündeme gelebilir (m.86 ikinci fıkra)."); }
+    return { agirlik: ag, asli: a.asli || null, tartisma: tartisma, dayanaklar: tekil(d), notlar: notlar, tur: t, alt: a };
+  }
+  function tekil(d) { var g = {}; return d.filter(function (x) { var k = x[0] + "|" + x[1]; if (g[k]) return false; g[k] = 1; return true; }); }
+
+  var AGIRLIK_METNI = {
+    siz: "Anlattığınız oluşa göre kusurun ağırlıklı olarak sizde görülmesi muhtemel.",
+    karsi: "Anlattığınız oluşa göre kusurun ağırlıklı olarak karşı tarafta görülmesi muhtemel.",
+    paylasimli: "Anlattığınız oluşa göre iki tarafın da kurala aykırı hareketi var gibi görünüyor; kusurun paylaştırılması gündeme gelebilir.",
+    belirsiz: "Anlattıklarınızdan kusurun kimde olduğu çıkarılamıyor; bu, kazanın ayrıntılarına ve delillere bağlı."
+  };
+
+  // Doğrulandı (15.10.2026): Genel Şartlar ve eklerinde kaza türüne göre kusur oranı tablosu yok. Ek-1, Ek-2, Ek-3 ve Ek-7
+  // Danıştay 8. Dairesinin 14/5/2025 tarihli kararlarıyla iptal edilmiş, RG 12/6/2026-33278 ile 1/7/2026'dan itibaren mülga.
+  var ORAN_NOTU = "Bu rehber yüzde vermez. Kanun, asli kusur hâlleri dışında kusur oranının yönetmelikteki esaslara göre belirleneceğini söyler (m.84 son fıkra). Trafik sigortası Genel Şartlarında ve eklerinde kaza türüne göre yüzde gösteren bir tablo bulunmuyor (15.10.2026 itibarıyla kontrol edildi). Oranı somut olayda tutanak, bilirkişi ve mahkeme belirler.";
+
+  function yapilacaklar(c, k) {
+    var y = [], agir = c.zarar === "yaralanma" || c.zarar === "olum", yerinde = c.tutanak === "yerinde";
+    if (yerinde) {
+      y.push({ baslik: "Durun ve kaza yerini güvenli hâle getirin", metin: "Dörtlüleri yakın, reflektörlü yeleği giyin, üçgeni koyun.", d: [["2918/m81", "a"]] });
+      if (agir) y.push({ baslik: "Yaralı varsa 112'yi arayın ve ilk yardım yapın", metin: "Yaralıyı ehliyetiniz yoksa yerinden oynatmayın; ancak hayati tehlike varsa (yangın vb.) güvenli yere alın.", d: [["2918/m82", "a"]] });
+      if (agir) y.push({ baslik: "Polis gelmeden ayrılmayın, araçların yerini değiştirmeyin", metin: "Ölümlü veya yaralanmalı kazada zorunluluk olmadan kaza yerinden ayrılmak 1-3 yıl hapis cezası ve 2 yıl ehliyet geri alınması sonucunu doğurur. Alkol muayenesi zorunludur.", d: [["2918/m81", "d"], ["2918/m81", "b"], ["2918/m48", null]] });
+      else y.push({ baslik: "Önce fotoğraf, sonra aracı güvenli yere çekin", metin: "Araçların duruşunu, plakaları, hasarları, yol çizgilerini, levhaları ve ışıkları farklı açılardan fotoğraflayın. Yol trafiğini etkiliyorsa aracı tutanak için güvenli bir yere çekin.", d: [["gs/B.1", "e"], ["2918/m81", "b"]] });
+      y.push({ baslik: "Bilgileri karşılıklı alın", metin: "Kimlik, adres, ehliyet, ruhsat, sigorta şirketi ve poliçe numarası. Tanık varsa adını ve telefonunu alın; yakındaki işyerlerinin kamera kayıtlarını hemen isteyin, birkaç gün içinde silinebilir.", d: [["2918/m81", "c"]] });
+      if (!agir) y.push({ baslik: "Anlaşırsanız tutanağı birlikte doldurun, anlaşamazsanız polisi çağırın", metin: "Yalnız maddi hasar varsa ve iki taraf anlaşırsa Kaza Tespit Tutanağı'nı birlikte doldurup imzalayarak ayrılabilirsiniz. Kazanın oluşunu ve krokiyi dikkatle doldurun; sigorta şirketi ve bilirkişi kusuru büyük ölçüde buna bakarak değerlendirir. Kusuru kabul eden bir cümleyi okumadan imzalamayın. Anlaşamazsanız, karşı taraf alkollü görünüyorsa veya kamu malı zarar gördüyse 112'yi arayın.", d: [["2918/m81", null]] });
+    }
+    if (c.tur === "park" && /^ben_/.test(c.alt)) y.push({ baslik: "Araç sahibi yoksa not bırakın ve polise bildirin", metin: "Adınızı, telefonunuzu ve sigorta bilgilerinizi yazılı olarak araca bırakın; en kısa zamanda polise bildirin. Bırakmadan ayrılmak para cezası ve sigortanın size rücu etmesi sonucunu doğurabilir.", d: [["2918/m81", "e"], ["gs/B.4", "f"]] });
+    if (var_(c, "karsi_kacti")) y.push({ baslik: "Karşı taraf kaçtıysa hemen polise bildirin", metin: "Plakayı, aracın rengini ve markasını, kaçış yönünü not edin; kamera kayıtlarını isteyin. Kaçan sürücüye ölümlü veya yaralanmalı kazada hapis cezası öngörülmüştür; sigortası da ona rücu edebilir.", d: [["2918/m81", null], ["gs/B.4", "f"]] });
+    if (k.agirlik !== "karsi") y.push({ baslik: "Kendi trafik sigortanıza 10 gün içinde bildirin", metin: "Kusurlu sayılmanız ihtimali varsa olayı öğrendiğiniz andan itibaren 10 gün içinde sigortacınıza bildirmeniz gerekir. Geç bildirim zararı artırırsa artan kısım size rücu edilebilir. Karşı tarafa sigortacınızın yazılı izni olmadan ödeme yapmayın veya borcu kabul etmeyin.", d: [["gs/B.1", "a"], ["gs/B.2", null]] });
+    return y;
+  }
+
+  function basvuru(c, k) {
+    var b = [];
+    var zararGorebilir = k.agirlik !== "siz" || c.rol === "yaya" || c.zarar !== "maddi";
+    if (c.tur === "tek" && c.alt !== "kacinma") {
+      b.push({ baslik: "Kendi aracınızın hasarı", metin: "Tek araçlı kazada kendi aracınızdaki hasar trafik sigortasından karşılanmaz; kaskonuz varsa kaskoya başvurun. Araçtaki yolcular yaralandıysa, onların zararı sizin trafik sigortanızın kapsamındadır.", d: [["gs/A.6", "ğ"]] });
+      if (c.alt === "yol") b.push({ baslik: "Yoldaki bozukluk", metin: "Kazaya yoldaki bir bozukluk, işaretsiz çalışma veya eksik levha yol açtıysa, yolun bakımından sorumlu idarenin sorumluluğu gündeme gelebilir. Bu ayrı bir yoldur ve başvuru süreleri kısa olabilir; yerin fotoğraflarını hemen çekin ve bir hukukçuya danışın.", d: [] });
+      return b;
+    }
+    if (zararGorebilir) {
+      b.push({ baslik: "Önce karşı tarafın trafik sigortasına yazılı başvurun", metin: "Dava açmadan önce, Genel Şartlar Ek-6'daki belgelerin tamamıyla birlikte karşı tarafın trafik sigortası şirketine yazılı başvurmanız gerekir. Belgeler tamsa şirket 8 iş günü içinde öder. 15 gün içinde cevap gelmezse veya cevap talebinizi karşılamazsa dava açabilir ya da Sigorta Tahkim Komisyonu'na başvurabilirsiniz.", d: [["2918/m97", null], ["gs/C.7", null], ["gs/B.2", "2.1"]] });
+      b.push({ baslik: "Neler istenebilir", metin: "Araç hasarı ve değer kaybı (hasar başvurusu değer kaybı talebini de kapsar), tedavi giderleri, geçici ve sürekli iş göremezlik, ölümde destekten yoksun kalma. Aracınızı dilediğiniz serviste onartabilirsiniz. Manevi tazminat trafik sigortasından istenemez; sürücüden ve araç sahibinden (işletenden) istenebilir.", d: [["gs/A.5/a", null], ["gs/B.2", "2.2"], ["gs/A.6", "f"], ["2918/m85", null]] });
+      if (k.agirlik === "paylasimli" || k.tartisma) b.push({ baslik: "Kusurunuz varsa o kısım ödenmez", metin: "Size verilen kusur oranına denk gelen kısım sigortadan ödenmez. Örneğin kusurunuz yüzde 25 ise zararınızın yüzde 75'i istenebilir.", d: [["gs/A.6", "b"], ["2918/m86", null]] });
+    }
+    if (k.agirlik === "siz" || k.agirlik === "paylasimli" || k.agirlik === "belirsiz") {
+      b.push({ baslik: "Karşı tarafın zararını sizin trafik sigortanız öder", metin: "Kusurunuz oranında karşı tarafın zararı, poliçe limitleri içinde sizin trafik sigortanızdan karşılanır. Kendi aracınızdaki hasar ise trafik sigortasından karşılanmaz; kaskonuz varsa kaskoya başvurun.", d: [["gs/A.6", "ğ"]] });
+    }
+    if (var_(c, "ben_alkol") || var_(c, "ben_ehliyet")) b.push({ baslik: "Sigortanın size rücu etmesi gündeme gelebilir", metin: "Alkollü veya ehliyetsiz araç kullanırken olan kazada sigorta şirketi karşı tarafa öder, sonra ödediğini sizden isteyebilir.", d: [["gs/B.4", "c"]] });
+    if (var_(c, "karsi_alkol")) b.push({ baslik: "Karşı tarafın alkollü olması ödemeyi engellemez", metin: "Sigorta şirketi, kendi sigortalısının alkollü olmasını size karşı ileri süremez; size öder, sonra kendi sigortalısına rücu edebilir.", d: [["gs/B.4", null]] });
+    b.push({ baslik: "Tutanaktaki kusur değerlendirmesine katılmıyorsanız", metin: "Sigorta şirketi kusur değerlendirmesini çoğunlukla tutanağa ve krokiye dayanarak yapar. Katılmıyorsanız başvurunuzda bunu gerekçesiyle yazın; uyuşmazlıkta mahkeme veya Sigorta Tahkim Komisyonu bilirkişi incelemesi yaptırabilir. Polisin tuttuğu tutanaktaki tespitler de bilirkişi incelemesiyle tartışılabilir.", d: [["gs/C.7", null], ["2918/m83", null]] });
+    return b;
+  }
+
+  function zamanasimi(c, bugun) {
+    var z = { metin: "Maddi zarar talepleri, zararı ve sorumluyu öğrendiğiniz tarihten itibaren 2 yıl, her hâlde kaza gününden itibaren 10 yıl içinde zamanaşımına uğrar.", d: [["2918/m109", null]] };
+    if (c.zarar !== "maddi") z.ek = "Yaralanma veya ölüm varsa ve olay suç oluşturuyorsa, ceza kanunundaki daha uzun zamanaşımı süresi tazminat talepleri için de uygulanabilir (m.109 ikinci fıkra).";
+    if (c.kazaTarihi && /^\d{4}-\d{2}-\d{2}$/.test(c.kazaTarihi)) {
+      z.ikiYil = yilEkle(c.kazaTarihi, 2); z.onYil = yilEkle(c.kazaTarihi, 10);
+      z.tarihMetni = "Zararı ve sorumluyu kaza günü öğrendiyseniz 2 yıllık süre " + trTarih(z.ikiYil) + " tarihinde dolar. Her hâlde son tarih " + trTarih(z.onYil) + ".";
+      if (bugun && bugun > z.ikiYil) z.uyari = "Kaza tarihinden itibaren 2 yıl geçmiş görünüyor. Zararı veya sorumluyu daha sonra öğrendiyseniz ya da daha uzun ceza zamanaşımı uygulanıyorsa süre devam ediyor olabilir; bir hukukçuya danışın.";
+    }
+    return z;
+  }
+
+  function cezaYonu(c) {
+    var x = [];
+    if (c.zarar === "yaralanma" || c.zarar === "olum") x.push({ metin: "Yaralanmalı veya ölümlü kazalara adli yönden de el konulur; kusurlu görülen sürücü hakkında ceza soruşturması gündeme gelebilir. Savcılıktaki ifadeler ve bilirkişi raporu tazminat davasında da önem taşır.", d: [["2918/m83", null]] });
+    if (c.tur === "kirmizi" && c.alt === "ben") x.push({ metin: "Kırmızı ışıkta geçerek kazaya sebep olan sürücünün ehliyeti 60 gün geri alınır.", d: [["2918/m47", null]] });
+    if (var_(c, "ben_alkol")) x.push({ metin: "Alkollü araç kullanmanın idari ve cezai sonuçları vardır; kazaya sebep olunduysa ceza kanunu hükümleri ayrıca uygulanır.", d: [["2918/m48", null]] });
+    return x;
+  }
+
+  function degerlendir(c, ops) {
+    ops = ops || {};
+    var k = kusurBelirle(c);
+    return {
+      surum: SURUM,
+      kusur: { agirlik: k.agirlik, metin: AGIRLIK_METNI[k.agirlik], asli: k.asli, tartisma: !!k.tartisma, notlar: k.notlar,
+        asliMetni: k.asli ? asliMetni(k) : null, oranNotu: ORAN_NOTU, dayanaklar: k.dayanaklar, tur: k.tur ? k.tur.ad : null, olus: k.alt ? k.alt.metin : null },
+      yapilacaklar: yapilacaklar(c, k),
+      basvuru: basvuru(c, k),
+      zamanasimi: zamanasimi(c, ops.bugun),
+      ceza: cezaYonu(c),
+      cikis: ["Ücretsiz hukuki yardım için bulunduğunuz ildeki baronun adli yardım bürosuna başvurabilirsiniz.",
+        "Sigorta şirketiyle uyuşmazlıkta Sigorta Tahkim Komisyonu'na başvurulabilir."]
+    };
+  }
+  function asliMetni(k) {
+    var kim = k.agirlik === "siz" ? "Yaptığınızı anlattığınız" : "Karşı tarafın yaptığını anlattığınız";
+    if (k.agirlik === "paylasimli" || k.agirlik === "belirsiz") return "Bu hareket KTK m.84/" + k.asli + "'de asli kusur hâlleri arasında sayılıyor. Kimin yaptığı veya birden fazla sürücünün yapıp yapmadığı kusur oranını belirler.";
+    return kim + " hareket KTK m.84/" + k.asli + "'de sayılıyor; bu hareketi yapan sürücü kanunda asli kusurlu sayılır.";
+  }
+
+  return { surum: SURUM, TURLER: TURLER, KONUMLAR: KONUMLAR, EKLER: EKLER, tur: tur, kusurBelirle: kusurBelirle, degerlendir: degerlendir, yilEkle: yilEkle };
+});
+
+</script>
+<script>
+/* "Kaza yaptım" rehberi: arayüz. Cevaplar yalnızca bu sayfanın belleğinde tutulur; hiçbir yere gönderilmez. */
+(function () {
+  var Z = window.Kaza, MD = window.KAZA_MADDELER;
+  var kok = document.getElementById("akis");
+  var ORNEK = { tur: "kavsak", rol: "", alt: "sola_karsi", konum: "sehir_ici", zarar: "maddi", tutanak: "anlasmali", ek: ["karsi_hiz"], kazaTarihi: "2026-10-12" };
+  function bos() { return { tur: "", rol: "", alt: "", konum: "", zarar: "", tutanak: "", ek: [], kazaTarihi: "" }; }
+  var c = bos(), adim = 0, ornekMi = false;
+
+  function e(s) { return String(s).replace(/[&<>"]/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[x]; }); }
+  function bugunIso() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function trTarih(iso) { var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+  function secim(ad, deger, etiket, aciklama, tur) {
+    var id = ad + "-" + deger, sec = tur === "checkbox" ? c[ad].indexOf(deger) >= 0 : c[ad] === deger;
+    return '<label class="secenek" for="' + id + '"><input type="' + (tur || "radio") + '" id="' + id + '" name="' + ad + '" value="' + deger + '"' + (sec ? " checked" : "") + ">" +
+      "<span>" + e(etiket) + (aciklama ? "<small>" + e(aciklama) + "</small>" : "") + "</span></label>";
+  }
+  function radyoOku(f, ad) { var s = f.querySelector('input[name="' + ad + '"]:checked'); return s ? s.value : null; }
+  function secilenTur() { return Z.tur(c.tur); }
+
+  var SORULAR = [
+    { baslik: "Kaza nasıl oldu?", ipucu: "Size en yakın olanı seçin. Bir sonraki soruda ayrıntıyı soracağız.",
+      html: function () { return '<div class="secenekler">' + Z.TURLER.map(function (t) { return secim("tur", t.id, t.ad, t.aciklama); }).join("") + "</div>"; },
+      oku: function (f) { var v = radyoOku(f, "tur"); if (!v) return "Bir seçenek işaretleyin."; if (v !== c.tur) { c.alt = ""; c.rol = ""; } c.tur = v; return null; } },
+    { baslik: "Kazada siz neydiniz?", gorunur: function () { return c.tur === "yaya"; },
+      html: function () { return '<div class="secenekler">' + secim("rol", "surucu", "Aracı ben kullanıyordum") + secim("rol", "yaya", "Ben yayaydım", "Ya da yaya bir yakınım için bakıyorum") + "</div>"; },
+      oku: function (f) { var v = radyoOku(f, "rol"); if (!v) return "Bir seçenek işaretleyin."; c.rol = v; return null; } },
+    { baslik: function () { return secilenTur().soru; }, gorunur: function () { var t = secilenTur(); return !!(t && t.soru); },
+      ipucu: function () { return c.tur === "kirmizi" ? "Kamera kaydı veya tanık yoksa \"belli değil\" seçeneğini işaretleyin." : ""; },
+      html: function () { return '<div class="secenekler">' + secilenTur().alt.map(function (a) { return secim("alt", a.id, a.metin); }).join("") + "</div>"; },
+      oku: function (f) { var v = radyoOku(f, "alt"); if (!v) return "Bir seçenek işaretleyin."; c.alt = v; return null; } },
+    { baslik: "Kaza nerede oldu?",
+      html: function () { return '<div class="secenekler">' + Z.KONUMLAR.map(function (k) { return secim("konum", k[0], k[1]); }).join("") + "</div>"; },
+      oku: function (f) { var v = radyoOku(f, "konum"); if (!v) return "Bir seçenek işaretleyin."; c.konum = v; return null; } },
+    { baslik: "Kazada yaralanan veya ölen oldu mu?",
+      html: function () { return '<div class="secenekler">' + secim("zarar", "maddi", "Hayır, yalnızca araçlarda veya eşyada hasar var") +
+        secim("zarar", "yaralanma", "Evet, yaralanan var", "Hafif de olsa") + secim("zarar", "olum", "Evet, hayatını kaybeden var") + "</div>"; },
+      oku: function (f) { var v = radyoOku(f, "zarar"); if (!v) return "Bir seçenek işaretleyin."; c.zarar = v; return null; } },
+    { baslik: "Şu an durum ne?",
+      html: function () { return '<div class="secenekler">' + secim("tutanak", "yerinde", "Hâlâ kaza yerindeyim", "Ne yapmam gerektiğini öğrenmek istiyorum") +
+        secim("tutanak", "anlasmali", "Karşı tarafla tutanağı birlikte doldurduk") + secim("tutanak", "polis", "Polis veya jandarma geldi, tutanak tuttu") +
+        secim("tutanak", "yok", "Hiçbir tutanak tutulmadı") + "</div>"; },
+      oku: function (f) { var v = radyoOku(f, "tutanak"); if (!v) return "Bir seçenek işaretleyin."; c.tutanak = v; if (v === "yerinde" && !c.kazaTarihi) c.kazaTarihi = bugunIso(); return null; } },
+    { baslik: "Bunlardan biri oldu mu?", ipucu: "İsteğe bağlı. Birden fazla seçebilirsiniz. Bilmiyorsanız boş bırakın.",
+      html: function () { return '<div class="secenekler">' + Z.EKLER.map(function (x) { return secim("ek", x[0], x[1], "", "checkbox"); }).join("") + "</div>"; },
+      oku: function (f) { c.ek = [].map.call(f.querySelectorAll('input[name="ek"]:checked'), function (x) { return x.value; }); return null; } },
+    { baslik: "Kaza hangi gün oldu?", gorunur: function () { return c.tutanak !== "yerinde"; }, ipucu: "İsteğe bağlı. Yazarsanız zamanaşımı tarihlerini hesaplarız.",
+      html: function () { return '<div class="alan"><label for="kazaTarihi">Kaza tarihi</label><input type="date" id="kazaTarihi" value="' + e(c.kazaTarihi) + '"></div>'; },
+      oku: function (f) { c.kazaTarihi = f.querySelector("#kazaTarihi").value; if (c.kazaTarihi && c.kazaTarihi > bugunIso()) return "Kaza tarihi bugünden sonra olamaz."; return null; } }
+  ];
+  function deger(x) { return typeof x === "function" ? x() : x; }
+  function gorunenler() { return SORULAR.filter(function (s) { return !s.gorunur || s.gorunur(); }); }
+
+  function soruCiz() {
+    var liste = gorunenler(); if (adim >= liste.length) return sonucCiz();
+    var s = liste[adim], oran = Math.round(adim / liste.length * 100), ip = deger(s.ipucu);
+    kok.innerHTML = '<div class="ilerleme"><div class="yazi">Soru ' + (adim + 1) + " / " + liste.length + '</div><div class="cubuk"><div class="dolu" style="width:' + oran + '%"></div></div></div>' +
+      '<form class="soru" novalidate><h2>' + e(deger(s.baslik)) + "</h2>" + (ip ? '<p class="ipucu">' + e(ip) + "</p>" : "") + s.html() +
+      '<p class="hata" role="alert" hidden></p><div class="dugmeler">' + (adim > 0 ? '<button type="button" class="ikincil" data-geri>Geri</button>' : "<span></span>") +
+      '<button type="submit">' + (adim === liste.length - 1 ? "Sonucu göster" : "Devam") + "</button></div></form>";
+    var f = kok.querySelector("form");
+    f.addEventListener("submit", function (ev) { ev.preventDefault(); var h = s.oku(f), hk = f.querySelector(".hata");
+      if (h) { hk.textContent = h; hk.hidden = false; return; } adim++; soruCiz(); kok.scrollIntoView({ block: "start" }); });
+    var g = f.querySelector("[data-geri]"); if (g) g.addEventListener("click", function () { adim--; soruCiz(); });
+    var ilk = f.querySelector("input, select"); if (ilk && !ornekMi) ilk.focus({ preventScroll: true });
+  }
+
+  var ETIKET = { siz: ["Kusur sizde görünüyor", "bagli"], karsi: ["Kusur karşı tarafta görünüyor", "gelebilir"], paylasimli: ["Kusur paylaşılabilir", "bagli"], belirsiz: ["Belirlenemedi", "belirsiz"] };
+  function bentEtiket(b) { return b ? "/" + b.replace(/^([a-zğ])(\d)$/, "$1-$2") : ""; }
+
+  function maddeKarti(id, bentler, nedenler) {
+    var m = MD.getir(id); if (!m) return "";
+    var bl = Object.keys(m.bentler), bas = m.etiket + (bentler.length ? bentler.map(bentEtiket).join(", ") : "");
+    var metin = (m.giris ? "<p>" + e(m.giris).replace(/\n\n/g, "</p><p>") + "</p>" : "") +
+      (bl.length ? "<ul class=\"bentler\">" + bl.map(function (b) { var sec = bentler.indexOf(b) >= 0;
+        return "<li" + (sec ? ' class="secili"' : "") + "><b>" + e(b.replace(/^([a-zğ])(\d)$/, "$1-$2")) + ")</b> " + e(m.bentler[b]) + "</li>"; }).join("") + "</ul>" : "") +
+      (m.son ? "<p>" + e(m.son).replace(/\n\n/g, "</p><p>") + "</p>" : "");
+    return '<details class="madde"><summary><span class="madde-etiket">' + e(bas) + '</span> <span class="madde-baslik">' + e(m.baslik) + "</span>" +
+      (nedenler.length ? '<span class="madde-neden">' + nedenler.map(e).join(" ") + "</span>" : "") + "</summary>" +
+      '<div class="madde-metni">' + metin + '<p class="kaynak">Kaynak: <a href="' + e(m.url) + '" rel="noopener" target="_blank">' + e(m.kaynak) + "</a>, mevzuat.gov.tr, " + trTarih(MD.alinma) + " itibarıyla.</p></div></details>";
+  }
+  function maddeListesi(d) {
+    var sira = [], g = {};
+    d.forEach(function (x) { if (!g[x[0]]) { g[x[0]] = { b: [], n: [] }; sira.push(x[0]); } if (x[1] && g[x[0]].b.indexOf(x[1]) < 0) g[x[0]].b.push(x[1]); if (x[2] && g[x[0]].n.indexOf(x[2]) < 0) g[x[0]].n.push(x[2]); });
+    return '<div class="dayanak-liste">' + sira.map(function (id) { return maddeKarti(id, g[id].b, g[id].n); }).join("") + "</div>";
+  }
+  function atif(d) { return d && d.length ? ' <span class="atif">(' + d.map(function (x) { var m = MD.getir(x[0]); return m ? m.etiket + bentEtiket(x[1]) : ""; }).filter(Boolean).join("; ") + ")</span>" : ""; }
+  function kartlar(liste, sinif) { return liste.map(function (y, i) { return '<div class="' + (sinif || "bilgi-karti") + '"><p><b>' + (sinif === "adim" ? (i + 1) + ". " : "") + e(y.baslik) + "</b></p><p>" + e(y.metin) + atif(y.d) + "</p></div>"; }).join(""); }
+
+  function sonucCiz() {
+    var r = Z.degerlendir(c, { bugun: bugunIso() }), k = r.kusur, et = ETIKET[k.agirlik], z = r.zamanasimi;
+    var h = "";
+    if (ornekMi) h += '<div class="ornek-bant"><span>Örnek durum gösteriliyor: ışıksız kavşakta karşı taraf sola dönerken siz karşıdan düz geliyordunuz.</span><button type="button" class="ikincil" data-basla>Kendi durumum için başla</button></div>';
+    h += '<div class="sonuc-sayfa">';
+    if (c.tutanak === "yerinde") h += '<div class="sure-karti"><div class="ad">Kaza yerindeyseniz</div><p>' + (c.zarar === "maddi" ? "Yalnızca hasar varsa önce fotoğraf çekin, sonra aracı güvenli bir yere çekin. Anlaşamazsanız 112'yi arayın." : "Yaralı varsa hemen 112'yi arayın. Polis gelmeden kaza yerinden ayrılmayın.") + '</p><p><a href="#yapilacaklar">Yapılacakların listesi aşağıda</a></p></div>';
+    h += '<section class="blok"><h3>Muhtemel kusur durumu</h3><div class="alacak kusur"><div class="ust-sira"><span class="baslik">' + e(k.tur || "Kaza") + (k.olus ? ": " + e(k.olus) : "") +
+      '</span><span class="etiket ' + et[1] + '">' + et[0] + "</span></div><p>" + e(k.metin) + "</p>" + (k.asliMetni ? "<p>" + e(k.asliMetni) + "</p>" : "") +
+      k.notlar.map(function (n) { return '<p class="not">' + e(n) + "</p>"; }).join("") + '<p class="soluk">' + e(k.oranNotu) + "</p></div></section>";
+    h += '<section class="blok"><h3>İlgili kanun maddeleri</h3><p class="soluk">Maddeye dokunarak metnini açın. Sizin durumunuzla ilgili bent vurgulanmıştır.</p>' + maddeListesi(k.dayanaklar) + "</section>";
+    if (r.yapilacaklar.length) h += '<section class="blok" id="yapilacaklar"><h3>' + (c.tutanak === "yerinde" ? "Şimdi ne yapmalısınız" : "Bundan sonra") + "</h3>" + kartlar(r.yapilacaklar, "adim") + "</section>";
+    if (r.basvuru.length) h += '<section class="blok"><h3>Sigorta ve tazminat</h3>' + kartlar(r.basvuru) + "</section>";
+    if (r.ceza.length) h += '<section class="blok"><h3>Ceza ve ehliyet yönü</h3>' + r.ceza.map(function (x) { return '<div class="bilgi-karti"><p>' + e(x.metin) + atif(x.d) + "</p></div>"; }).join("") + "</section>";
+    h += '<section class="blok"><h3>Süreler</h3><div class="bilgi-karti' + (z.uyari ? " dikkat" : "") + '"><p>' + e(z.metin) + atif(z.d) + "</p>" + (z.tarihMetni ? "<p><b>" + e(z.tarihMetni) + "</b></p>" : "") +
+      (z.ek ? "<p>" + e(z.ek) + "</p>" : "") + (z.uyari ? "<p><b>" + e(z.uyari) + "</b></p>" : "") + "</div></section>";
+    h += '<section class="blok"><h3>Nereye başvurabilirsiniz</h3><div class="destek">' + r.cikis.map(function (x) { return "<p>" + e(x) + "</p>"; }).join("") + "</div></section>";
+    h += '<div class="kunye"><p>Bu sonuç, sizin anlattığınız oluşa göre kanunun nereye denk geldiğini gösterir; kesin kusur tespiti değildir. Kusuru somut olayda tutanak, kamera kaydı, tanık ve bilirkişi incelemesi belirler. Kişiye özel hukuki görüş değildir.</p>' +
+      '<p class="damga">' + e(r.surum) + " · mevzuat " + trTarih(MD.alinma) + " itibarıyla</p></div>";
+    h += '<div class="dugmeler"><button type="button" class="ikincil" data-degistir>Cevapları değiştir</button>' + (kok.dataset.yazdir === "1" ? '<button type="button" class="ikincil" data-yazdir>Yazdır</button>' : "") + '<button type="button" data-basla>Yeniden başla</button></div></div>';
+    kok.innerHTML = h;
+    [].forEach.call(kok.querySelectorAll("[data-basla]"), function (b) { b.addEventListener("click", function () { c = bos(); adim = 0; ornekMi = false; soruCiz(); }); });
+    var d = kok.querySelector("[data-degistir]"); if (d) d.addEventListener("click", function () { adim = 0; ornekMi = false; soruCiz(); });
+    var y = kok.querySelector("[data-yazdir]"); if (y) y.addEventListener("click", function () { window.print(); });
+  }
+
+  if (kok.dataset.ornek === "1") { c = JSON.parse(JSON.stringify(ORNEK)); ornekMi = true; sonucCiz(); } else soruCiz();
+})();
+
+</script>
+<footer class="za"><div><div><p><b>Av. Zafer Kaymak</b><br>Antalya Barosu 9911</p><p>Yeni Mah. Dr. Derviş Eroğlu Dörtyol Blv. No:&nbsp;44/1<br>Kemer / Antalya</p></div><div><p><a href="tel:+905469515626">+90 546 951 56 26</a><br><a href="mailto:av.zkaymak@gmail.com">av.zkaymak@gmail.com</a></p><p>Pazartesi–Cuma 09.30–20.00<br>Cumartesi 12.00–20.00</p></div><nav aria-label="Alt menü"><a href="/makaleler/">Makaleler</a><a href="/hesaplama/">Hesaplamalar</a><a href="/kararlar/">Kararlar</a><a href="/#rehberler">Rehberler</a><a href="/mevzuat/">Kanunlar</a><a href="/belge/">Belge araçları</a><a href="/arama/">Arama</a><a href="/#iletisim">Konum ve iletişim</a></nav><p class="uy">© 2026 Av. Zafer Kaymak. Bu sitedeki yazılar, karar notları ve hesaplama araçları Avukatlık Kanunu ve Türkiye Barolar Birliği Meslek Kuralları çerçevesinde bilgilendirme amacıyla hazırlanmıştır; somut bir olay için hukuki görüş yerine geçmez.</p></div></footer>
+</body>
+</html>

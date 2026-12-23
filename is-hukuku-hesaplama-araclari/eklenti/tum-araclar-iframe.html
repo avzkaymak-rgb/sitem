@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>tum-araclar</title></head><body style="margin:0;padding:8px;background:#fff">
+<!-- Av. Zafer Kaymak - tum-araclar - bu blok olduğu gibi kopyalanır -->
+<style>
+.zk-arac{--card:#fff;--ink:#18202e;--ink-2:#3d4757;--muted:#6b7483;--line:#e4e0d6;--navy:#1d2f4f;--oxblood:#8b2332;--oxblood-soft:#f6e9eb;--green:#1f6b4f;--green-soft:#e6f2ec;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.55;font-size:16px}
+.zk-arac *{box-sizing:border-box}
+.zk-arac .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:22px 0;max-width:900px}
+.zk-arac .tool .tt{font-size:12px;font-weight:700;letter-spacing:.9px;color:var(--oxblood);text-transform:uppercase}
+.zk-arac .tool h3{margin:4px 0 8px;font-family:"Source Serif 4",Georgia,serif;font-size:21px;color:var(--navy)}
+.zk-arac .tool label{display:block;font-size:14px;font-weight:600;color:var(--ink-2);margin:10px 0 4px}
+.zk-arac .tool input[type=date],.zk-arac .tool input[type=number],.zk-arac .tool select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #cfc9bb;border-radius:8px;background:#fff;width:100%;max-width:280px}
+.zk-arac .tool .row{display:flex;flex-wrap:wrap;gap:6px 24px}
+.zk-arac .btn{display:inline-block;font:inherit;font-weight:600;font-size:15px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin-top:12px}
+.zk-arac .btn:hover{background:var(--oxblood)}
+.zk-arac .out{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f3f1ea;font-size:15.5px;display:none}
+.zk-arac .out.show{display:block}
+.zk-arac .out.good{background:var(--green-soft)} .zk-arac .out.bad{background:var(--oxblood-soft)}
+.zk-arac .small{font-size:14px;color:var(--muted)}
+.zk-arac .tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.zk-arac table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.zk-arac th,.zk-arac td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.zk-arac thead th{background:#f3f1ea;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-2)}
+.zk-arac .kaynak{font-size:13px;color:var(--muted);margin-top:6px}
+.zk-arac .kaynak a{color:var(--navy)}
+</style>
+<div class="zk-arac">
+<div class="tool" id="tool-fazla-mesai">
+  <span class="tt">Araç 1</span>
+  <h3>Fazla mesai ücreti hesaplama</h3>
+  <p class="small">Haftalık 45 saati aşan çalışmalar yüzde elli, sözleşmede 45 saatin altında bir haftalık süre belirlenmişse bu süre ile 45 saat arasındaki çalışmalar yüzde yirmi beş zamlı hesaplanır. Saatlik ücret, tam zamanlı çalışmada aylık brüt ücretin 225'e bölünmesiyle bulunur. Sonuç brüt tutardır. Ücretiniz dönem içinde değiştiyse her dönemi kendi ücretiyle ayrı hesaplayıp toplayın.</p>
+  <div class="row"><div><label for="fmUcret">Aylık brüt ücret (TL)</label><input type="number" id="fmUcret" min="0" step="any" inputmode="decimal" placeholder="33030"></div><div><label for="fmBolen">Saatlik ücret böleni</label><input type="number" id="fmBolen" min="0" step="any" inputmode="decimal" value="225"></div></div><div class="row"><div><label for="fmNormal">Sözleşmedeki haftalık çalışma süresi (saat)</label><input type="number" id="fmNormal" min="0" step="any" inputmode="decimal" value="45"></div><div><label for="fmFiili">Haftalık fiili çalışma (ara dinlenme hariç, saat)</label><input type="number" id="fmFiili" min="0" step="any" inputmode="decimal" placeholder="60"></div></div><div class="row"><div><label for="fmBas">Hesap döneminin başlangıcı</label><input type="date" id="fmBas" ></div><div><label for="fmBit">Hesap döneminin sonu</label><input type="date" id="fmBit" ></div></div><div class="row"><div><label for="fmIzin">Dönemde çalışılmayan gün (izin, rapor)</label><input type="number" id="fmIzin" min="0" step="any" inputmode="decimal" value="0"></div><div><label for="fmDahil">Sözleşmede fazla çalışma ücrete dahil mi?</label><select id="fmDahil"><option value="0">Hayır, böyle bir kayıt yok</option><option value="1">Evet, ücrete dahil yazılı</option></select></div></div><div class="row"><div><label for="fmInd">Hakkaniyet indirimi oranı (%)</label><input type="number" id="fmInd" min="0" step="any" inputmode="decimal" value="0"></div><div><label for="fmOdenen">Bordroyla ödenen fazla mesai toplamı (TL)</label><input type="number" id="fmOdenen" min="0" step="any" inputmode="decimal" value="0"></div></div>
+  <button class="btn" type="button" id="btnFM">Hesapla</button>
+  <div class="out" id="outFM" role="status" aria-live="polite"></div>
+</div><div class="tool" id="tool-hafta-tatili">
+  <span class="tt">Araç 2</span>
+  <h3>Hafta tatili çalışması ücreti hesaplama</h3>
+  <p class="small">Aylık ücretle çalışan işçinin çalışmadığı hafta tatili günü ücreti aylık ücretin içindedir. Hafta tatilinde çalışılan her gün için ayrıca günlük ücretin bir buçuk katı ödenir. Günlük ücret, aylık brüt ücretin 30'a bölünmesiyle bulunur.</p>
+  <div class="row"><div><label for="htUcret">Aylık brüt ücret (TL)</label><input type="number" id="htUcret" min="0" step="any" inputmode="decimal" placeholder="33030"></div><div><label for="htGun">Çalışılan hafta tatili günü sayısı</label><input type="number" id="htGun" min="0" step="any" inputmode="decimal"></div></div><div class="row"><div><label for="htInd">Hakkaniyet indirimi oranı (%)</label><input type="number" id="htInd" min="0" step="any" inputmode="decimal" value="0"></div><div><label for="htOdenen">Bordroyla ödenen hafta tatili ücreti (TL)</label><input type="number" id="htOdenen" min="0" step="any" inputmode="decimal" value="0"></div></div>
+  <button class="btn" type="button" id="btnHT">Hesapla</button>
+  <div class="out" id="outHT" role="status" aria-live="polite"></div>
+</div><div class="tool" id="tool-ubgt">
+  <span class="tt">Araç 3</span>
+  <h3>Ulusal bayram ve genel tatil çalışması ücreti hesaplama</h3>
+  <p class="small">Ulusal bayram ve genel tatil gününde çalışan işçiye, o günün ücretine ek olarak çalışılan her gün için bir günlük ücret daha ödenir. Aylık ücretle çalışan işçide çalışılmayan tatil gününün ücreti aylık ücretin içinde olduğundan araç ek bir günlük ücreti hesaplar. Yarım gün tatil olan günler için 0,5 yazın.</p>
+  <div class="row"><div><label for="ubUcret">Aylık brüt ücret (TL)</label><input type="number" id="ubUcret" min="0" step="any" inputmode="decimal" placeholder="33030"></div><div><label for="ubGun">Çalışılan tatil günü sayısı</label><input type="number" id="ubGun" min="0" step="0.5" inputmode="decimal"></div></div><div class="row"><div><label for="ubInd">Hakkaniyet indirimi oranı (%)</label><input type="number" id="ubInd" min="0" step="any" inputmode="decimal" value="0"></div><div><label for="ubOdenen">Bordroyla ödenen tatil ücreti (TL)</label><input type="number" id="ubOdenen" min="0" step="any" inputmode="decimal" value="0"></div></div>
+  <button class="btn" type="button" id="btnUB">Hesapla</button>
+  <div class="out" id="outUB" role="status" aria-live="polite"></div>
+</div><div class="tool" id="tool-brut-net">
+  <span class="tt">Araç 4</span>
+  <h3>Brütten nete ve netten brüte ücret hesaplama (2026)</h3>
+  <p class="small">Araç, girdiğiniz tutarın yılın her ayında aynı kaldığını varsayarak 2026 yılı gelir vergisi tarifesi, yüzde on dört sigorta primi işçi payı, yüzde bir işsizlik sigortası primi işçi payı, binde 7,59 damga vergisi ile asgari ücrete ait gelir ve damga vergisi istisnasını uygular. Engellilik indirimi, başka gelirler ve işverenden işverene değişen yan ödemeler hesaba katılmaz.</p>
+  <div class="row"><div><label for="bnYon">Hesap yönü</label><select id="bnYon"><option value="bn">Brütten nete</option><option value="nb">Netten brüte</option></select></div><div><label for="bnTutar">Aylık tutar (TL)</label><input type="number" id="bnTutar" min="0" step="any" inputmode="decimal" placeholder="50000"></div></div>
+  <button class="btn" type="button" id="btnBN">Hesapla</button>
+  <div class="out" id="outBN" role="status" aria-live="polite"></div>
+</div><div class="tool" id="tool-zamanasimi">
+  <span class="tt">Araç 5</span>
+  <h3>İşçilik alacaklarında zamanaşımı hesaplama</h3>
+  <p class="small">Ücret, fazla mesai, hafta tatili ve genel tatil ücretlerinde zamanaşımı beş yıldır ve her ayın ücreti için ayrı işler. Yıllık izin ücreti, kıdem, ihbar, kötüniyet ve eşit davranmama tazminatında beş yıllık süre iş sözleşmesinin sona ermesiyle başlar. Arabulucuya başvurudan son tutanağın düzenlendiği tarihe kadar zamanaşımı durur.</p>
+  <div class="row"><div><label for="zaTur">Alacak türü</label><select id="zaTur"><option value="u">Ücret, fazla mesai, hafta tatili, genel tatil</option><option value="t">Yıllık izin ücreti, kıdem, ihbar ve diğer tazminatlar</option></select></div></div><div class="row"><div><label for="zaCikis">İş sözleşmesinin sona erdiği tarih (çalışıyorsanız boş bırakın)</label><input type="date" id="zaCikis" ></div><div><label for="zaBas">Arabuluculuk başvurusu veya dava tarihi (boşsa bugün)</label><input type="date" id="zaBas" ></div></div>
+  <button class="btn" type="button" id="btnZA">Hesapla</button>
+  <div class="out" id="outZA" role="status" aria-live="polite"></div>
+</div>
+<p class="kaynak">Hesaplama aracı: <a href="https://zaferkaymak.av.tr/is-hukuku-hesaplama-araclari/" target="_blank" rel="noopener">Av. Zafer Kaymak, iş hukuku hesaplama araçları</a></p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){return document.querySelector(s);};
+  var parse = function(v){ if(!v) return null; var p=v.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); };
+  var num = function(id){ var e=$(id); if(!e) return 0; var n=parseFloat(String(e.value).replace(",",".")); return isNaN(n)?0:n; };
+  var tl = function(n){ return n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL"; };
+  var sa = function(n){ return n.toLocaleString("tr-TR",{maximumFractionDigits:1})+" saat"; };
+  var fmt = function(d){ return d.toLocaleDateString("tr-TR",{day:"2-digit",month:"long",year:"numeric"}); };
+  var show = function(el,html,cls){ el.className="out show"+(cls?" "+cls:""); el.innerHTML=html; };
+  var bugun = function(){ var b=new Date(); return new Date(b.getFullYear(),b.getMonth(),b.getDate()); };
+  var DIP = "<span class='small'>Araç genel bilgi verir; sonuç mahkemenin ve bilirkişinin hesabı yerine geçmez.</span>";
+  function indMah(brut,indOran,odenen,rows){
+    var ind = brut*Math.min(Math.max(indOran,0),100)/100, kalan = brut-ind;
+    if(ind>0) rows.push("Hakkaniyet indirimi (%"+indOran.toLocaleString("tr-TR")+"): "+tl(ind));
+    if(odenen>0) rows.push("Ödenen tutarın mahsubu: "+tl(Math.min(odenen,kalan))+" <span class='small'>(Yargıtay önce indirim, sonra mahsup yapılmasını arar.)</span>");
+    return Math.max(0,kalan-odenen);
+  }
+
+  /* Fazla mesai */
+  var bFM = $("#btnFM");
+  if(bFM) bFM.addEventListener("click", function(){
+    var out=$("#outFM"), u=num("#fmUcret"), bol=num("#fmBolen")||225, nor=num("#fmNormal")||45, fi=num("#fmFiili");
+    var b=parse($("#fmBas").value), s=parse($("#fmBit").value), iz=num("#fmIzin");
+    if(!u||!fi||!b||!s){ show(out,"Lütfen ücret, haftalık fiili çalışma ve dönem tarihlerini girin.","bad"); return; }
+    if(s<b){ show(out,"Dönem sonu başlangıçtan önce olamaz.","bad"); return; }
+    var gun=Math.round((s-b)/864e5)+1, cg=Math.max(0,gun-iz), hafta=cg/7;
+    var fcH=Math.max(0,fi-45)*hafta, fscH=nor<45?Math.max(0,Math.min(fi,45)-nor)*hafta:0;
+    var rows=[], saat=u/bol;
+    if(fcH+fscH<=0){ show(out,"Girdiğiniz bilgilere göre haftalık çalışma, sözleşmedeki süreyi ve 45 saati aşmıyor; fazla mesai çıkmıyor.","good"); return; }
+    rows.push("Hesap dönemi: <b>"+gun+" gün</b>, çalışılan "+cg+" gün ("+hafta.toLocaleString("tr-TR",{maximumFractionDigits:2})+" hafta)");
+    rows.push("Saatlik brüt ücret: "+tl(saat)+" · fazla mesai saat ücreti (×1,5): "+tl(saat*1.5));
+    var ded=0;
+    if($("#fmDahil").value==="1"){
+      ded=Math.min(fcH+fscH,270*gun/365);
+      rows.push("Ücrete dahil sayılan süre (yıllık 270 saat, döneme oranlanmış): "+sa(ded)+" düşüldü");
+    }
+    var d1=Math.min(fcH,ded), fcN=fcH-d1, fscN=Math.max(0,fscH-(ded-d1));
+    var fcT=fcN*saat*1.5, fscT=fscN*saat*1.25, brut=fcT+fscT;
+    rows.push("Fazla çalışma: "+sa(fcN)+" × "+tl(saat*1.5)+" = <b>"+tl(fcT)+"</b>");
+    if(fscH>0) rows.push("Fazla sürelerle çalışma: "+sa(fscN)+" × "+tl(saat*1.25)+" = <b>"+tl(fscT)+"</b>");
+    rows.push("Hesaplanan brüt tutar: <b>"+tl(brut)+"</b>");
+    var son=indMah(brut,num("#fmInd"),num("#fmOdenen"),rows);
+    rows.push("<b>Talep edilebilecek brüt fazla mesai alacağı: "+tl(son)+"</b>");
+    var yil=fcH/(gun/365);
+    if(yil>270) rows.push("<span class='small'>Yıllık ortalama fazla çalışma "+sa(yil)+"; kanundaki yıllık 270 saat sınırı aşılmış görünüyor. Bu sınır işverenin yaptırabileceği fazla çalışmayı sınırlar.</span>");
+    rows.push("<span class='small'>Ücret yerine serbest zaman seçilseydi karşılığı: "+sa(fcN*1.5+fscN*1.25)+".</span>");
+    rows.push(DIP);
+    show(out,rows.join("<br>"),"good");
+  });
+
+  /* Hafta tatili */
+  var bHT = $("#btnHT");
+  if(bHT) bHT.addEventListener("click", function(){
+    var out=$("#outHT"), u=num("#htUcret"), g=num("#htGun");
+    if(!u||!g){ show(out,"Lütfen aylık ücreti ve çalışılan gün sayısını girin.","bad"); return; }
+    var gu=u/30, brut=g*gu*1.5, rows=[];
+    rows.push("Günlük brüt ücret: "+tl(gu)+" · çalışılan gün başına (×1,5): "+tl(gu*1.5));
+    rows.push("Hesaplanan brüt tutar: <b>"+tl(brut)+"</b>");
+    var son=indMah(brut,num("#htInd"),num("#htOdenen"),rows);
+    rows.push("<b>Talep edilebilecek brüt hafta tatili ücreti: "+tl(son)+"</b>");
+    rows.push(DIP);
+    show(out,rows.join("<br>"),"good");
+  });
+
+  /* UBGT */
+  var bUB = $("#btnUB");
+  if(bUB) bUB.addEventListener("click", function(){
+    var out=$("#outUB"), u=num("#ubUcret"), g=num("#ubGun");
+    if(!u||!g){ show(out,"Lütfen aylık ücreti ve çalışılan gün sayısını girin.","bad"); return; }
+    var gu=u/30, brut=g*gu, rows=[];
+    rows.push("Günlük brüt ücret: "+tl(gu));
+    rows.push("Hesaplanan brüt tutar: "+g.toLocaleString("tr-TR")+" gün × "+tl(gu)+" = <b>"+tl(brut)+"</b>");
+    var son=indMah(brut,num("#ubInd"),num("#ubOdenen"),rows);
+    rows.push("<b>Talep edilebilecek brüt genel tatil ücreti: "+tl(son)+"</b>");
+    rows.push(DIP);
+    show(out,rows.join("<br>"),"good");
+  });
+
+  /* Brütten nete 2026 */
+  var ASG=33030, TAVAN=ASG*9, ASGM=ASG*0.85, DV=0.00759;
+  var DIL=[[190000,0.15],[400000,0.20],[1500000,0.27],[5300000,0.35],[Infinity,0.40]];
+  function gv(m){ var t=0, alt=0; for(var i=0;i<DIL.length;i++){ var ust=DIL[i][0]; if(m>alt){ t+=(Math.min(m,ust)-alt)*DIL[i][1]; } alt=ust; } return t; }
+  function ay(brut,k,kum){
+    var pe=Math.min(brut,TAVAN), sgk=pe*0.14, iss=pe*0.01, mat=brut-sgk-iss;
+    var v=gv(kum+mat)-gv(kum), ist=gv(ASGM*k)-gv(ASGM*(k-1)), gvn=Math.max(0,v-Math.min(ist,v));
+    var dmg=Math.max(0,brut-ASG)*DV;
+    return {brut:brut,sgk:sgk,iss:iss,mat:mat,gv:gvn,dmg:dmg,net:brut-sgk-iss-gvn-dmg};
+  }
+  var AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  var bBN = $("#btnBN");
+  if(bBN) bBN.addEventListener("click", function(){
+    var out=$("#outBN"), t=num("#bnTutar"), yon=$("#bnYon").value;
+    if(!t){ show(out,"Lütfen aylık tutarı girin.","bad"); return; }
+    if(yon==="bn" && t<ASG){ show(out,"2026 yılı brüt asgari ücreti 33.030,00 TL'dir; daha düşük bir brüt tutar tam zamanlı çalışmada uygulanamaz.","bad"); return; }
+    if(yon==="nb" && t<ASGM){ show(out,"2026 yılı net asgari ücreti 28.075,50 TL'dir; daha düşük bir net tutar tam zamanlı çalışmada uygulanamaz.","bad"); return; }
+    var kum=0, T={brut:0,sgk:0,iss:0,gv:0,dmg:0,net:0}, tr=[];
+    for(var k=1;k<=12;k++){
+      var r;
+      if(yon==="bn"){ r=ay(t,k,kum); }
+      else { var lo=t, hi=t*3; for(var i=0;i<80;i++){ var mid=(lo+hi)/2; if(ay(mid,k,kum).net<t) lo=mid; else hi=mid; } r=ay(hi,k,kum); }
+      kum+=r.mat;
+      ["brut","sgk","iss","gv","dmg","net"].forEach(function(x){ T[x]+=r[x]; });
+      tr.push("<tr><td>"+AYLAR[k-1]+"</td><td>"+tl(r.brut)+"</td><td>"+tl(r.sgk+r.iss)+"</td><td>"+tl(r.gv)+"</td><td>"+tl(r.dmg)+"</td><td><b>"+tl(r.net)+"</b></td></tr>");
+    }
+    tr.push("<tr><td><b>Yıllık</b></td><td>"+tl(T.brut)+"</td><td>"+tl(T.sgk+T.iss)+"</td><td>"+tl(T.gv)+"</td><td>"+tl(T.dmg)+"</td><td><b>"+tl(T.net)+"</b></td></tr>");
+    var h="<div class='tw'><table><thead><tr><th>Ay</th><th>Brüt</th><th>SGK ve işsizlik</th><th>Gelir vergisi</th><th>Damga vergisi</th><th>Net</th></tr></thead><tbody>"+tr.join("")+"</tbody></table></div>";
+    h+="<span class='small'>Gelir vergisi yıl içinde biriken matraha göre arttığı için net ücret sonraki aylarda düşebilir. Sigorta primi, aylık 297.270,00 TL prime esas kazanç üst sınırına kadar hesaplanır.</span><br>"+DIP;
+    show(out,h,"good");
+  });
+
+  /* Zamanaşımı */
+  var bZA = $("#btnZA");
+  if(bZA) bZA.addEventListener("click", function(){
+    var out=$("#outZA"), tur=$("#zaTur").value, c=parse($("#zaCikis").value), b=parse($("#zaBas").value)||bugun(), rows=[];
+    var bes=function(d){ var x=new Date(d.getFullYear()+5,d.getMonth(),d.getDate()); if(x.getMonth()!==d.getMonth()) x=new Date(d.getFullYear()+5,d.getMonth()+1,0); return x; };
+    var geri=function(d){ var x=new Date(d.getFullYear()-5,d.getMonth(),d.getDate()); if(x.getMonth()!==d.getMonth()) x=new Date(d.getFullYear()-5,d.getMonth()+1,0); return x; };
+    if(tur==="u"){
+      var sinir=geri(b);
+      rows.push("Başvuru veya dava tarihi: <b>"+fmt(b)+"</b>");
+      rows.push("Ödenmesi gereken tarihi <b>"+fmt(sinir)+"</b> ve sonrasına denk gelen aylık ücret, fazla mesai, hafta tatili ve genel tatil alacakları zamanaşımına uğramamıştır.");
+      rows.push("Bundan önceki aylar için işveren zamanaşımı itirazında bulunursa bu aylara ait talepler reddedilir.");
+      show(out,rows.join("<br>")+"<br>"+DIP,"good"); return;
+    }
+    if(!c){ show(out,"Yıllık izin ücreti ve tazminatlarda zamanaşımı iş sözleşmesinin sona ermesiyle başlar. Sözleşme devam ediyorsa süre işlemeye başlamamıştır.","good"); return; }
+    var son=bes(c);
+    rows.push("İş sözleşmesinin sona erdiği tarih: <b>"+fmt(c)+"</b>");
+    rows.push("Beş yıllık sürenin dolduğu gün: <b>"+fmt(son)+"</b> (arabuluculukta geçen süre bu tarihe eklenir)");
+    if(b>son){ rows.push("Girdiğiniz başvuru tarihi bu günden sonra; işveren zamanaşımı itirazında bulunursa talep reddedilir."); show(out,rows.join("<br>")+"<br>"+DIP,"bad"); return; }
+    var kalan=Math.round((son-b)/864e5);
+    rows.push("Girdiğiniz tarihte sürenin dolmasına "+kalan+" gün var.");
+    show(out,rows.join("<br>")+"<br>"+DIP,"good");
+  });
+})();
+</script>
+
+</body></html>

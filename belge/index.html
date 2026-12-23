@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belge Araçları</title>
+<meta name="description" content="UDF'yi Word ve PDF'e çevirme, PDF birleştirme, bölme, küçültme ve OCR. Ücretsiz; dosyalarınız tarayıcıda işlenir, hiçbir yere yüklenmez.">
+<style>
+/* Düzen: dar üst künye + sekmeler; her araçta solda dosya bırakma alanı ve dosya listesi, sağda sayfa önizlemesi.
+   PDF düzenleyicide sayfalar küçük resim ızgarası olarak dizilir. Dar ekranda tek sütun. */
+@font-face { font-family: 'Fraunces'; font-weight: 600; font-display: swap; src: url(site-fonts/Fraunces-normal-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C4; }
+@font-face { font-family: 'Fraunces'; font-weight: 600; font-display: swap; src: url(site-fonts/Fraunces-normal-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: swap; src: url(site-fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C4; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: swap; src: url(site-fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-display: swap; src: url(site-fonts/IBMPlexSans-normal-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C4; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-display: swap; src: url(site-fonts/IBMPlexSans-normal-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: swap; src: url(site-fonts/IBMPlexSans-normal-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C4; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: swap; src: url(site-fonts/IBMPlexSans-normal-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(site-fonts/IBMPlexMono-normal-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20C4; }
+@font-face { font-family: 'Tinos'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/Tinos-Regular.ttf) format('truetype'); }
+@font-face { font-family: 'Tinos'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/Tinos-Bold.ttf) format('truetype'); }
+@font-face { font-family: 'Tinos'; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/Tinos-Italic.ttf) format('truetype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(site-fonts/IBMPlexMono-normal-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  --kagit: #f4f5f2;
+  --yuzey: #ffffff;
+  --murekkep: #121a17;
+  --soluk: #5b6762;
+  --cizgi: #d8ddd8;
+  --vurgu: #0f5233;
+  --vurgu-acik: #e3eee7;
+  --pirinc: #8f7031;
+  --sayfa: #ffffff;
+  --sayfa-golge: rgba(18, 26, 23, 0.14);
+  --ok: #2c6b3c;      --ok-zemin: #e3f1e6;
+  --kismen: #85570a;  --kismen-zemin: #fbf0d9;
+  --yok: #a1341d;     --yok-zemin: #f9e4df;
+  --f-baslik: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-govde: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-sayi: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kagit: #0e1412; --yuzey: #151d1a; --murekkep: #e6ebe8; --soluk: #9aa7a1; --cizgi: #27322e;
+    --vurgu: #7cc29d; --vurgu-acik: #13211b; --pirinc: #c9a862;
+    --sayfa: #f7f7f4; --sayfa-golge: rgba(0, 0, 0, 0.5);
+    --ok: #8fd19f; --ok-zemin: #193323; --kismen: #e9bd6a; --kismen-zemin: #3a2d12; --yok: #f0a08e; --yok-zemin: #3d1f18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --kagit: #0e1412; --yuzey: #151d1a; --murekkep: #e6ebe8; --soluk: #9aa7a1; --cizgi: #27322e;
+  --vurgu: #7cc29d; --vurgu-acik: #13211b; --pirinc: #c9a862;
+  --sayfa: #f7f7f4; --sayfa-golge: rgba(0, 0, 0, 0.5);
+  --ok: #8fd19f; --ok-zemin: #193323; --kismen: #e9bd6a; --kismen-zemin: #3a2d12; --yok: #f0a08e; --yok-zemin: #3d1f18;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 15px/1.55 var(--f-govde); }
+.sarmal {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--vurgu); }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+button { font: inherit; }
+
+/* Üst */
+.ust { background: var(--yuzey); border-bottom: 1px solid var(--cizgi); }
+.ust .sarmal { padding-block: 14px 18px; display: grid; gap: 12px; }
+.kunye { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; font-size: 0.82rem; color: var(--soluk); }
+.kunye a { color: var(--soluk); text-decoration: none; letter-spacing: 0.02em; }
+.kunye a:hover { color: var(--murekkep); }
+.baslik-satir { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
+h1 { font: 600 clamp(1.6rem, 3.2vw, 2.1rem)/1.15 var(--f-baslik); margin: 0; text-wrap: balance; }
+.etiket { font: 500 0.72rem/1 var(--f-govde); letter-spacing: 0.06em; text-transform: uppercase; color: var(--kismen); background: var(--kismen-zemin); padding: 6px 9px; border-radius: 3px; }
+.giz-serit { display: flex; gap: 10px; align-items: flex-start; max-width: 78ch; margin: 0; color: var(--murekkep); }
+.giz-serit svg { flex: none; margin-top: 3px; color: var(--vurgu); }
+
+main .sarmal { padding-block: 24px 48px; }
+.arac-ust { display: grid; gap: 4px; margin-bottom: 18px; max-width: 75ch; }
+h2 { font: 600 1.4rem/1.25 var(--f-baslik); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--f-govde); margin: 0; }
+.arac-ust p { margin: 0; color: var(--soluk); }
+
+.izgara { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .izgara { grid-template-columns: minmax(0, 1fr); } }
+.sol-sutun { display: grid; gap: 14px; min-width: 0; }
+
+/* Dosya bırakma alanı */
+.birak {
+  display: grid; gap: 6px; justify-items: center; text-align: center;
+  border: 1.5px dashed var(--cizgi); border-radius: 6px; background: var(--yuzey);
+  padding: 22px 16px; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.birak:hover, .birak.uzerinde { border-color: var(--vurgu); background: var(--vurgu-acik); }
+.birak input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.birak:focus-within { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.birak .buyuk { font-weight: 600; }
+.birak .kucuk { color: var(--soluk); font-size: 0.85rem; }
+.birak .uzanti { font: 0.78rem/1 var(--f-sayi); color: var(--soluk); letter-spacing: 0.03em; }
+.ornek-dugme { background: none; border: 0; padding: 0; color: var(--vurgu); text-decoration: underline; cursor: pointer; justify-self: start; font-size: 0.9rem; }
+
+/* Dosya listesi */
+.dosyalar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dosya { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.dosya.secili { border-color: var(--vurgu); box-shadow: inset 3px 0 0 var(--vurgu); }
+.dosya-ad { font-weight: 600; overflow-wrap: anywhere; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; color: var(--murekkep); }
+.dosya-meta { font: 0.78rem/1.4 var(--f-sayi); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 6px; }
+.dugme {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--vurgu); background: var(--vurgu); color: var(--yuzey); font-weight: 500; font-size: 0.88rem; text-decoration: none;
+}
+.dugme.ikincil { background: transparent; color: var(--vurgu); }
+.dugme.sessiz { border-color: var(--cizgi); background: transparent; color: var(--murekkep); }
+.dugme:hover { filter: brightness(1.08); }
+.dugme:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+.dugme .rozet { font: 0.68rem/1 var(--f-govde); letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 5px; border-radius: 3px; background: var(--kismen-zemin); color: var(--kismen); }
+
+.notlar { margin: 0; padding: 10px 12px 10px 28px; border-radius: 4px; font-size: 0.86rem; display: grid; gap: 4px; }
+.notlar.uyari { background: var(--kismen-zemin); color: var(--murekkep); }
+.notlar.hata { background: var(--yok-zemin); color: var(--murekkep); list-style: none; padding-left: 12px; }
+.notlar.bilgi { background: var(--vurgu-acik); color: var(--murekkep); }
+.durum { font-size: 0.86rem; color: var(--soluk); margin: 0; }
+.durum.hata { color: var(--yok); }
+
+/* Önizleme */
+.onizleme { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; min-width: 0; display: grid; }
+.onizleme-ust { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-bottom: 1px solid var(--cizgi); }
+.onizleme-ust .dosya-meta { margin: 0; }
+.sayfalar { display: grid; justify-items: center; gap: 16px; padding: 18px 12px 22px; max-height: 78vh; overflow: auto; background: color-mix(in srgb, var(--kagit) 70%, var(--cizgi)); }
+.sayfalar canvas { max-width: 100%; height: auto; background: var(--sayfa); box-shadow: 0 1px 4px var(--sayfa-golge); }
+.bos-onizleme { padding: 28px 22px; display: grid; gap: 12px; color: var(--soluk); }
+.bos-onizleme ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.bos-onizleme strong { color: var(--murekkep); }
+
+/* PDF düzenleyici */
+.arac-cubugu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 10px; margin-bottom: 14px; }
+.arac-cubugu .ayrac { width: 1px; align-self: stretch; background: var(--cizgi); margin: 0 4px; }
+@media (max-width: 640px) { .arac-cubugu .ayrac { display: none; } }
+.arac-cubugu label.dugme input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.aralik { display: flex; gap: 6px; align-items: center; }
+.aralik input { width: 9.5em; padding: 6px 8px; border: 1px solid var(--cizgi); border-radius: 4px; background: var(--kagit); color: var(--murekkep); font: 0.88rem var(--f-sayi); }
+.ozet-satir { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.ozet-satir p { margin: 0; color: var(--soluk); font-size: 0.88rem; }
+.kaynaklar { display: flex; flex-wrap: wrap; gap: 6px; }
+.kaynak { display: inline-flex; gap: 6px; align-items: center; font-size: 0.8rem; padding: 3px 8px; border-radius: 3px; background: var(--yuzey); border: 1px solid var(--cizgi); max-width: 100%; }
+.kaynak b { font: 600 0.72rem/1 var(--f-sayi); color: var(--yuzey); background: var(--k, var(--vurgu)); padding: 3px 5px; border-radius: 2px; }
+.kaynak span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 26ch; }
+.kucuk-resimler { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.kart { position: relative; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 8px; display: grid; gap: 6px; cursor: grab; }
+.kart.secili { border-color: var(--vurgu); box-shadow: 0 0 0 2px var(--vurgu); }
+.kart.suruklenen { opacity: 0.4; }
+.kart.hedef-once { box-shadow: -4px 0 0 var(--pirinc); }
+.kart.hedef-sonra { box-shadow: 4px 0 0 var(--pirinc); }
+.kart .resim { aspect-ratio: 1 / 1.3; max-width: 100%; display: grid; place-items: center; background: color-mix(in srgb, var(--kagit) 70%, var(--cizgi)); border-radius: 3px; overflow: hidden; }
+.kart canvas { max-width: 100%; max-height: 100%; background: var(--sayfa); box-shadow: 0 1px 3px var(--sayfa-golge); transition: transform .2s; }
+.kart .bos-sayfa { width: 70%; aspect-ratio: 1 / 1.414; background: var(--sayfa); box-shadow: 0 1px 3px var(--sayfa-golge); display: grid; place-items: center; color: #8a948f; font-size: 0.75rem; }
+.kart-alt { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.kart-no { font: 0.78rem/1.2 var(--f-sayi); color: var(--soluk); display: flex; align-items: center; gap: 6px; min-width: 0; }
+.kart-no b { font-weight: 600; color: var(--murekkep); }
+.kart-no i { font-style: normal; font: 600 0.66rem/1 var(--f-sayi); color: var(--yuzey); background: var(--k, var(--vurgu)); padding: 2px 4px; border-radius: 2px; }
+.kart-dugmeler { display: flex; gap: 2px; }
+.ikon { width: 28px; height: 28px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--soluk); cursor: pointer; padding: 0; }
+.ikon:hover { color: var(--murekkep); border-color: var(--cizgi); }
+.ikon.sil:hover { color: var(--yok); }
+.kart .sec { position: absolute; top: 12px; left: 12px; width: 18px; height: 18px; accent-color: var(--vurgu); cursor: pointer; }
+.bos-duzenleyici { background: var(--yuzey); border: 1.5px dashed var(--cizgi); border-radius: 6px; padding: 36px 20px; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.bos-duzenleyici.uzerinde { border-color: var(--vurgu); background: var(--vurgu-acik); }
+.bos-duzenleyici p { margin: 0; color: var(--soluk); max-width: 60ch; }
+.cikti { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cizgi); }
+
+/* Görsel listesi */
+.gorseller { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gorsel { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 8px; }
+.gorsel img { width: 56px; height: 56px; object-fit: contain; background: var(--sayfa); border-radius: 3px; }
+.gorsel .ad { overflow-wrap: anywhere; font-size: 0.9rem; }
+.secenekler { display: grid; gap: 10px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 12px; }
+.secenekler label { display: grid; gap: 4px; font-size: 0.88rem; font-weight: 500; }
+.secenekler select { padding: 7px 8px; border: 1px solid var(--cizgi); border-radius: 4px; background: var(--kagit); color: var(--murekkep); font: inherit; }
+
+/* Gizlilik bölümü */
+.metin { max-width: 72ch; display: grid; gap: 14px; }
+.metin p, .metin li { margin: 0; }
+.metin ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.metin h3 { margin-top: 10px; font: 600 1.1rem/1.3 var(--f-baslik); }
+.tablo-kap { overflow-x: auto; }
+table.kunye-tablo { border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+.kunye-tablo th, .kunye-tablo td { border-bottom: 1px solid var(--cizgi); padding: 6px 10px 6px 0; text-align: left; vertical-align: top; }
+.kunye-tablo th { font-weight: 600; color: var(--soluk); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.kunye-tablo td.kod { font-family: var(--f-sayi); font-size: 0.82rem; }
+
+/* Araç ızgarası (ana sayfa) */
+.ana-ust { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: end; justify-content: space-between; margin-bottom: 18px; }
+.ana-ust p { margin: 0; color: var(--soluk); max-width: 62ch; }
+.ara { display: grid; gap: 4px; font-size: 0.82rem; color: var(--soluk); }
+.ara input { width: min(280px, 100%); padding: 8px 10px; border: 1px solid var(--cizgi); border-radius: 4px; background: var(--yuzey); color: var(--murekkep); font: inherit; font-size: 0.95rem; }
+.grup { display: grid; gap: 10px; margin-bottom: 26px; }
+.grup h2 { font: 600 0.78rem/1.2 var(--f-govde); letter-spacing: 0.07em; text-transform: uppercase; color: var(--pirinc); display: flex; align-items: center; gap: 10px; }
+.grup h2::after { content: ""; flex: 1; height: 1px; background: var(--cizgi); }
+.arac-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+a.arac-kart { display: grid; gap: 4px; align-content: start; text-decoration: none; color: var(--murekkep); background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 14px 14px 13px; transition: border-color .15s, box-shadow .15s; min-width: 0; }
+a.arac-kart:hover { border-color: var(--vurgu); box-shadow: inset 3px 0 0 var(--vurgu); }
+.arac-kart .ad { font: 600 1.02rem/1.3 var(--f-baslik); }
+.arac-kart .ozet { font-size: 0.86rem; color: var(--soluk); line-height: 1.45; }
+.arac-kart .yeni { justify-self: start; font: 500 0.66rem/1 var(--f-govde); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vurgu); background: var(--vurgu-acik); padding: 4px 6px; border-radius: 3px; margin-top: 4px; }
+a.geri { justify-self: start; font-size: 0.88rem; text-decoration: none; color: var(--soluk); margin-bottom: 4px; }
+a.geri:hover { color: var(--vurgu); }
+
+/* Araç sayfası ortak parçaları */
+.secenekler .alan { display: grid; gap: 4px; font-size: 0.88rem; font-weight: 500; }
+.secenekler .alan small { font-weight: 400; color: var(--soluk); font-size: 0.8rem; }
+.secenekler .alan.onay { grid-template-columns: auto 1fr; align-items: start; gap: 8px; font-weight: 400; }
+.secenekler .alan.onay input { margin: 3px 0 0; accent-color: var(--vurgu); width: 16px; height: 16px; }
+.secenekler .alan.onay small { grid-column: 2; }
+.secenekler input[type=text], .secenekler input[type=number], .secenekler input[type=password], .secenekler textarea, .duz-arac input[type=text], .duz-arac select, .imza-kap select { padding: 7px 8px; border: 1px solid var(--cizgi); border-radius: 4px; background: var(--kagit); color: var(--murekkep); font: inherit; min-width: 0; width: 100%; }
+.secenekler textarea { resize: vertical; font-size: 0.9rem; }
+.secenekler input[type=color] { width: 56px; height: 32px; padding: 2px; border: 1px solid var(--cizgi); border-radius: 4px; background: var(--kagit); }
+.secenekler input[type=file], .imza-kap input[type=file] { font-size: 0.85rem; max-width: 100%; }
+.dugme.genis { justify-content: center; padding: 11px 14px; font-size: 0.98rem; }
+.ilerleme { display: grid; gap: 6px; }
+.ilerleme .cubuk { height: 6px; border-radius: 3px; background: var(--cizgi); overflow: hidden; }
+.ilerleme .cubuk span { display: block; height: 100%; width: 0; background: var(--vurgu); transition: width .3s; }
+.sonuc { display: grid; gap: 10px; }
+.sonuc:empty { display: none; }
+.ozet-sonuc { margin: 0; font-weight: 500; }
+details.sinirlar { font-size: 0.86rem; color: var(--soluk); }
+details.sinirlar summary { cursor: pointer; color: var(--murekkep); }
+details.sinirlar ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 5px; }
+.secilen { display: grid; gap: 8px; }
+.secilen:empty { display: none; }
+.kucuk-not { margin: 0; font-size: 0.8rem; color: var(--soluk); }
+details.metin-onizleme summary { cursor: pointer; font-size: 0.88rem; }
+details.metin-onizleme pre, pre.metin-sonuc { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.84rem/1.55 var(--f-sayi); max-height: 50vh; overflow: auto; background: var(--kagit); border: 1px solid var(--cizgi); border-radius: 4px; padding: 10px; margin: 8px 0 0; }
+pre.metin-sonuc { max-height: 72vh; margin: 12px; }
+.resim-izgara { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); justify-items: stretch; align-items: start; }
+.resim-izgara figure { margin: 0; display: grid; gap: 4px; }
+.resim-izgara img { width: 100%; background: var(--sayfa); box-shadow: 0 1px 3px var(--sayfa-golge); }
+.resim-izgara figcaption { font: 0.72rem/1.3 var(--f-sayi); color: var(--soluk); overflow-wrap: anywhere; }
+.tablo-onizleme { display: block; }
+table.onizleme-tablo { border-collapse: collapse; font-size: 0.8rem; background: var(--sayfa); color: #121a17; }
+.onizleme-tablo td { border: 1px solid #d8ddd8; padding: 3px 6px; white-space: nowrap; }
+.onizleme-tablo td.sayi { text-align: right; font-family: var(--f-sayi); }
+
+/* Yazı, imza ve şekil ekleme */
+.duz-arac { display: grid; gap: 10px; }
+.arac-secici { display: flex; flex-wrap: wrap; gap: 6px; }
+.arac-secici .dugme[aria-pressed="true"] { background: var(--vurgu); color: var(--yuzey); border-color: var(--vurgu); }
+.imza-kap { display: grid; gap: 8px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 6px; padding: 12px; }
+.imza-kap .alan { display: grid; gap: 4px; font-size: 0.86rem; }
+.imza-tuval { width: 100%; aspect-ratio: 560 / 200; background: #fff; border: 1px dashed var(--cizgi); border-radius: 4px; touch-action: none; cursor: crosshair; }
+.duz-alan { justify-items: center; }
+.sahne { position: relative; box-shadow: 0 1px 4px var(--sayfa-golge); background: var(--sayfa); max-width: 100%; }
+.sahne canvas { display: block; box-shadow: none; }
+.katman { position: absolute; inset: 0; touch-action: none; }
+.sahne[data-arac="metin"] .katman { cursor: text; }
+.sahne[data-arac="cerceve"] .katman, .sahne[data-arac="vurgu"] .katman, .sahne[data-arac="beyaz"] .katman, .sahne[data-arac="imza"] .katman, .sahne[data-arac="resim"] .katman { cursor: crosshair; }
+.oge { position: absolute; outline: 1px dashed transparent; cursor: move; }
+.oge.secili, .oge:hover { outline-color: #2f6fd6; }
+.oge-yazi { font-family: Tinos, "Times New Roman", serif; white-space: pre; line-height: 1.25; min-width: 1em; outline: none; cursor: text; padding: 0; }
+.oge img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.oge-vurgu { background: rgba(255, 219, 51, 0.4); mix-blend-mode: multiply; }
+.oge-beyaz { background: #fff; outline: 1px dashed #9aa39f; }
+.oge-cerceve { border: 1.5px solid #a1341d; }
+.oge .tutamac { position: absolute; right: -6px; bottom: -6px; width: 12px; height: 12px; background: #2f6fd6; border: 2px solid #fff; border-radius: 2px; cursor: nwse-resize; display: none; }
+.oge.secili .tutamac { display: block; }
+.oge-sil { position: absolute; top: -12px; right: -12px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #a1341d; color: #fff; font-size: 15px; line-height: 1; cursor: pointer; display: none; padding: 0; }
+.oge.secili .oge-sil { display: block; }
+
+/* Karart */
+.karart-sayfa { position: relative; line-height: 0; touch-action: none; cursor: crosshair; }
+.karart-sayfa .kutu { position: absolute; background: rgba(161, 52, 29, 0.28); outline: 2px solid #a1341d; cursor: pointer; }
+.karart-sayfa .kutu.elle { background: rgba(0, 0, 0, 0.55); outline-color: #000; }
+.karart-sayfa .kutu.haric { background: transparent; outline: 2px dashed #8a948f; }
+
+/* Karşılaştır */
+.fark-kap { display: block; justify-items: start; }
+.fark { background: var(--sayfa); color: #121a17; padding: 22px 24px; white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.65 Tinos, "Times New Roman", serif; max-width: 80ch; box-shadow: 0 1px 4px var(--sayfa-golge); }
+.fark ins, .fark-lejant ins { background: #d9eedf; color: #0f5233; text-decoration: underline; }
+.fark del, .fark-lejant del { background: #f9e4df; color: #a1341d; }
+.fark-lejant { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; }
+.kamera { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kamera label.dugme { position: relative; }
+.kamera label.dugme input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+footer { border-top: 1px solid var(--cizgi); background: var(--yuzey); }
+footer .sarmal { padding-block: 18px 26px; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; color: var(--soluk); font-size: 0.85rem; }
+footer p { margin: 0; max-width: 70ch; }
+
+.yukleniyor { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--cizgi); border-top-color: var(--vurgu); border-radius: 50%; animation: don 0.8s linear infinite; vertical-align: -2px; }
+@keyframes don { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .yukleniyor { animation-duration: 2.4s; } .kart canvas { transition: none; } }
+.ekran-okur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<meta name="theme-color" content="#1b1c1e">
+<link rel="stylesheet" href="/tema/cerceve.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://zaferkaymak.av.tr/belge/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="zaferkaymak.av.tr">
+<meta property="og:title" content="Belge Araçları">
+<meta property="og:description" content="UDF'yi Word ve PDF'e çevirme, PDF birleştirme, bölme, küçültme ve OCR. Ücretsiz; dosyalarınız tarayıcıda işlenir, hiçbir yere yüklenmez.">
+<meta property="og:image" content="https://zaferkaymak.av.tr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://zaferkaymak.av.tr/belge/">
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tema/yeni.css?v=a7115957">
+</head>
+<body>
+<header class="zu"><a class="gec" href="#main">İçeriğe geç</a><div><a class="ad" href="/">Av. Zafer Kaymak</a><button type="button" aria-expanded="false" aria-controls="site-menu" onclick="var a=this.closest('.zu').classList.toggle('ac');this.setAttribute('aria-expanded',a);this.textContent=a?'Kapat':'Menü'">Menü</button><nav id="site-menu" aria-label="Site"><a href="/makaleler/">Makaleler</a><a href="/kararlar/">Kararlar</a><a href="/mevzuat/">Kanunlar</a><a href="/hesaplama/">Hesaplamalar</a><a href="/#rehberler">Rehberler</a><a href="/#iletisim">İletişim</a></nav><form action="/arama/" method="get" role="search"><input type="search" name="q" placeholder="Sitede ara" aria-label="Sitede ara"></form></div></header>
+
+<header class="ust">
+  <div class="sarmal">
+    <nav class="yol-app" aria-label="Konum"><a href="/">Ana sayfa</a><span class="ayrac" aria-hidden="true">/</span><span aria-current="page">Belge araçları</span></nav>
+    <div class="kunye">
+      <a href="/">zaferkaymak.av.tr</a>
+      <span><a href="/hesaplama/">Hesap araçları</a> · <a href="/belge/" aria-current="page">Belge araçları</a></span>
+    </div>
+    <div class="baslik-satir">
+      <h1>Belge araçları</h1>
+      
+    </div>
+    <p class="giz-serit">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1 2.5 3v4.2c0 3.4 2.3 6.4 5.5 7.8 3.2-1.4 5.5-4.4 5.5-7.8V3L8 1Zm0 1.6 4 1.45v3.15c0 2.6-1.66 4.98-4 6.13-2.34-1.15-4-3.53-4-6.13V4.05l4-1.45Z"/><path fill="currentColor" d="M7.2 9.6 5.3 7.7l.9-.9 1 1 2.6-2.6.9.9-3.5 3.5Z"/></svg>
+      <span>Dosyalarınız bu sayfada, kendi tarayıcınızda işlenir. Hiçbir dosya bir sunucuya yüklenmez, kaydedilmez ya da başkasıyla paylaşılmaz. Sayfa açıldıktan sonra internet bağlantınızı kesseniz de araçlar çalışır.</span>
+    </p>
+  </div>
+</header>
+
+<main id="main">
+<div class="sarmal">
+
+<!-- ============ ARAÇLAR ============ -->
+<section class="panel" id="panel-ana" aria-label="Bütün araçlar">
+  <div class="ana-ust">
+    <p>UYAP belgeleri ve PDF'ler için ücretsiz araçlar. Bir araç seçin; dosyanız bu cihazdan çıkmaz.</p>
+    <label class="ara">Araç ara<input id="arac-ara" type="search" placeholder="örn. birleştir, OCR, imza" autocomplete="off"></label>
+  </div>
+  <div id="arac-gruplari"></div>
+</section>
+
+<!-- ============ UDF ============ -->
+<section class="panel" id="panel-udf" aria-labelledby="b-udf" hidden>
+  <div class="arac-ust">
+    <h2 id="b-udf">UDF'yi Word ve PDF'e çevir</h2>
+    <p>UYAP'tan indirdiğiniz .udf dosyalarını düzenlenebilir Word belgesine ya da metni seçilebilir PDF'e çevirir. Birden çok dosyayı birlikte bırakabilirsiniz.</p>
+  </div>
+  <div class="izgara">
+    <div class="sol-sutun">
+      <label class="birak" id="birak-udf">
+        <input type="file" id="girdi-udf" accept=".udf" multiple>
+        <span class="buyuk">UDF dosyalarını buraya bırakın</span>
+        <span class="kucuk">ya da dosya seçmek için tıklayın</span>
+        <span class="uzanti">.udf</span>
+      </label>
+      <button class="ornek-dugme" type="button" id="ornek-udf">Örnek bir UDF dosyasıyla deneyin</button>
+      <ul class="dosyalar" id="liste-udf" aria-live="polite"></ul>
+      <div class="dugmeler" id="toplu-udf" hidden>
+        <button class="dugme ikincil" type="button" data-toplu="pdf">Tümünü PDF olarak indir (ZIP)</button>
+        <button class="dugme ikincil" type="button" data-toplu="docx">Tümünü Word olarak indir (ZIP)</button>
+      </div>
+    </div>
+    <div class="onizleme" id="onizleme-udf">
+      <div class="bos-onizleme">
+        <h3>Nasıl çalışır</h3>
+        <ol>
+          <li>UDF dosyasını soldaki alana bırakın. Dosya bu sayfada açılır; önizlemesi burada görünür.</li>
+          <li><strong>Word</strong> düğmesi düzenlenebilir .docx üretir. Paragraf girintileri, sekmeler, kalın ve italik yazı, tablolar, resimler ve üstbilgi korunur.</li>
+          <li><strong>PDF</strong> düğmesi metni seçilebilir ve aranabilir bir PDF üretir.</li>
+        </ol>
+        <p>Çevrilen dosya UDF'deki elektronik imzayı taşımaz. Resmî örnek gerektiğinde belgenin aslını UYAP'taki doğrulama koduyla teyit edin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORD ============ -->
+<section class="panel" id="panel-word" aria-labelledby="b-word" hidden>
+  <div class="arac-ust">
+    <h2 id="b-word">Word'ü PDF ve UDF'ye çevir</h2>
+    <p>.docx belgesini PDF'e çevirir. UDF çıktısı deneme aşamasındadır: UYAP'a göndermeden önce dosyayı UYAP Doküman Editörü'nde açıp kontrol edin.</p>
+  </div>
+  <div class="izgara">
+    <div class="sol-sutun">
+      <label class="birak" id="birak-word">
+        <input type="file" id="girdi-word" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+        <span class="buyuk">Word dosyalarını buraya bırakın</span>
+        <span class="kucuk">ya da dosya seçmek için tıklayın</span>
+        <span class="uzanti">.docx</span>
+      </label>
+      <button class="ornek-dugme" type="button" id="ornek-word">Örnek bir Word dosyasıyla deneyin</button>
+      <ul class="dosyalar" id="liste-word" aria-live="polite"></ul>
+      <div class="dugmeler" id="toplu-word" hidden>
+        <button class="dugme ikincil" type="button" data-toplu="pdf">Tümünü PDF olarak indir (ZIP)</button>
+      </div>
+    </div>
+    <div class="onizleme" id="onizleme-word">
+      <div class="bos-onizleme">
+        <h3>Nasıl çalışır</h3>
+        <ol>
+          <li>.docx dosyasını soldaki alana bırakın. Önizleme, indireceğiniz PDF'in kendisidir.</li>
+          <li>Sayfa düzeni Word'dekine çok yakın çıkar; ancak satır ve sayfa kırılımları birebir aynı olmayabilir. Ne aktarılamadıysa dosyanın altında yazar.</li>
+          <li>Eski .doc biçimi açılmaz. Word'de "Farklı Kaydet" ile .docx olarak kaydedip yeniden deneyin.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PDF ============ -->
+<section class="panel" id="panel-pdf" aria-labelledby="b-pdf" hidden>
+  <div class="arac-ust">
+    <h2 id="b-pdf">Sayfaları düzenle</h2>
+    <p>Sayfaları silin, sürükleyerek sıralayın, döndürün, araya boş sayfa ya da başka bir PDF ekleyin; seçtiğiniz sayfaları ayrı dosya olarak çıkarın. Birden çok PDF eklerseniz tek dosyada birleşir.</p>
+  </div>
+  <div class="arac-cubugu" id="cubuk-pdf">
+    <label class="dugme"><input type="file" id="girdi-pdf" accept="application/pdf,.pdf" multiple>PDF ekle</label>
+    <button class="dugme sessiz" type="button" id="bos-ekle">Boş sayfa ekle</button>
+    <span class="ayrac" aria-hidden="true"></span>
+    <button class="dugme sessiz" type="button" id="hepsini-sec">Tümünü seç</button>
+    <div class="aralik">
+      <label class="ekran-okur" for="aralik-pdf">Sayfa aralığı seç</label>
+      <input id="aralik-pdf" type="text" placeholder="örn. 1-3, 7" inputmode="numeric">
+      <button class="dugme sessiz" type="button" id="aralik-sec">Seç</button>
+    </div>
+    <span class="ayrac" aria-hidden="true"></span>
+    <button class="dugme sessiz" type="button" id="secili-sola" title="Seçilen sayfaları sola döndür">Sola döndür</button>
+    <button class="dugme sessiz" type="button" id="secili-saga" title="Seçilen sayfaları sağa döndür">Sağa döndür</button>
+    <button class="dugme sessiz" type="button" id="secili-sil">Seçilenleri sil</button>
+    <button class="dugme sessiz" type="button" id="geri-al" disabled>Geri al</button>
+  </div>
+  <div id="duzenleyici">
+    <div class="bos-duzenleyici" id="bos-pdf">
+      <h3>PDF dosyalarını buraya bırakın</h3>
+      <p>Her sayfa küçük bir resim olarak görünür. Sayfaları sürükleyerek yerini değiştirebilir, kartın altındaki düğmelerle döndürebilir ya da silebilirsiniz.</p>
+      <button class="ornek-dugme" type="button" id="ornek-pdf">Örnek bir PDF ile deneyin</button>
+    </div>
+    <div id="dolu-pdf" hidden>
+      <div class="ozet-satir">
+        <div class="kaynaklar" id="kaynaklar-pdf"></div>
+        <p id="ozet-pdf"></p>
+      </div>
+      <ol class="kucuk-resimler" id="kartlar-pdf"></ol>
+      <ul class="notlar uyari" id="uyari-pdf" hidden></ul>
+      <div class="cikti">
+        <button class="dugme" type="button" id="indir-pdf">PDF'i indir</button>
+        <button class="dugme ikincil" type="button" id="indir-secili" disabled>Seçilen sayfaları ayrı PDF olarak indir</button>
+        <button class="dugme ikincil" type="button" id="indir-ayri">Her sayfayı ayrı PDF olarak indir (ZIP)</button>
+        <button class="dugme sessiz" type="button" id="temizle-pdf">Baştan başla</button>
+        <p class="durum" id="durum-pdf" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GÖRSEL ============ -->
+<section class="panel" id="panel-gorsel" aria-labelledby="b-gorsel" hidden>
+  <div class="arac-ust">
+    <h2 id="b-gorsel">Görselden, TIFF'ten ve telefon taramasından PDF</h2>
+    <p>Fotoğraf, taranmış belge ya da UYAP'tan inen çok sayfalı TIFF dosyalarını tek PDF'te toplar. Telefonla çektiğiniz belge fotoğraflarını "tarama görünümü" ile beyaz zeminli, okunaklı sayfalara çevirir.</p>
+  </div>
+  <div class="izgara">
+    <div class="sol-sutun">
+      <label class="birak" id="birak-gorsel">
+        <input type="file" id="girdi-gorsel" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.tif,.tiff,image/tiff" multiple>
+        <span class="buyuk">Görselleri buraya bırakın</span>
+        <span class="kucuk">ya da dosya seçmek için tıklayın</span>
+        <span class="uzanti">.jpg .png .tif .tiff .webp</span>
+      </label>
+      <div class="kamera">
+        <label class="dugme ikincil" id="kamera-gorsel"><input type="file" id="girdi-kamera" accept="image/*" capture="environment">Kamerayla çek</label>
+        <span class="kucuk-not">Telefonda kamerayı açar; her çekim bir sayfa olur.</span>
+      </div>
+      <div class="secenekler">
+        <label for="gorsel-filtre">Görünüm
+          <select id="gorsel-filtre">
+            <option value="yok">Özgün renkler</option>
+            <option value="tarama">Tarama görünümü (gri, gölgesiz, beyaz zemin)</option>
+            <option value="sb">Siyah-beyaz (en küçük dosya)</option>
+          </select>
+        </label>
+        <label for="gorsel-sayfa">Sayfa boyutu
+          <select id="gorsel-sayfa">
+            <option value="a4">A4, görsel sayfaya sığdırılır</option>
+            <option value="gorsel">Görselin kendi boyutu</option>
+          </select>
+        </label>
+        <label for="gorsel-kenar">Kenar boşluğu
+          <select id="gorsel-kenar">
+            <option value="0">Yok</option>
+            <option value="20" selected>Dar (7 mm)</option>
+            <option value="40">Geniş (14 mm)</option>
+          </select>
+        </label>
+      </div>
+      <ul class="gorseller" id="liste-gorsel"></ul>
+      <div class="dugmeler">
+        <button class="dugme" type="button" id="indir-gorsel" disabled>PDF olarak indir</button>
+        <button class="dugme sessiz" type="button" id="temizle-gorsel" hidden>Listeyi temizle</button>
+      </div>
+      <p class="durum" id="durum-gorsel" aria-live="polite"></p>
+    </div>
+    <div class="onizleme" id="onizleme-gorsel">
+      <div class="bos-onizleme">
+        <h3>Nasıl çalışır</h3>
+        <ol>
+          <li>Görselleri bırakın; sırayı listedeki oklarla değiştirin.</li>
+          <li>UYAP'tan inen .tif dosyalarının tüm sayfaları sırayla eklenir.</li>
+          <li>Telefonla çektiğiniz fotoğraflarda "Tarama görünümü"nü seçin; gölgeler düzlenir, zemin beyazlanır.</li>
+          <li>Önizleme, indireceğiniz PDF'in kendisidir. Metnin aranabilir olması için ardından "OCR" aracını kullanın.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GİZLİLİK ============ -->
+<section class="panel" id="panel-gizlilik" aria-labelledby="b-gizlilik" hidden>
+  <div class="arac-ust">
+    <h2 id="b-gizlilik">Gizlilik ve sınırlar</h2>
+  </div>
+  <div class="metin">
+    <h3>Dosyalarınız nerede işlenir</h3>
+    <p>Bu sayfadaki bütün dönüştürme ve düzenleme işlemleri tarayıcınızın içinde, kendi bilgisayarınızda ya da telefonunuzda yapılır. Seçtiğiniz dosya hiçbir sunucuya gönderilmez; sayfa yüklendikten sonra internet bağlantısı gerekmez. Sayfayı kapattığınızda dosyalar bellekten silinir. Çerez, ziyaretçi takibi ya da reklam yoktur.</p>
+    <p>Bu yapı, müvekkil bilgisi içeren belgeleri üçüncü bir kişiye aktarmadan işleyebilmeniz için seçildi. Avukatın sır saklama yükümlülüğü ve 6698 sayılı Kanun açısından dosyanın bir hizmet sağlayıcısına yüklenmesi ayrı bir değerlendirme gerektirir; bu araçlar o adımı ortadan kaldırır.</p>
+
+    <h3>Elektronik imza</h3>
+    <ul>
+      <li>UDF'den çevrilen Word ve PDF dosyaları elektronik imza taşımaz ve resmî belge yerine geçmez. Belgenin aslı UYAP'ta doğrulama koduyla teyit edilebilir; kod, varsa, dosya bilgisinde gösterilir.</li>
+      <li>E-imzalı bir PDF'te sayfa silmek, eklemek, döndürmek ya da sırasını değiştirmek imzayı geçersiz kılar. Araç bu durumda uyarı verir.</li>
+    </ul>
+
+    <h3>UDF biçimi hakkında</h3>
+    <p>UDF, UYAP Doküman Editörü'nün kullandığı biçimdir. İçinde belge metnini ve biçimini taşıyan bir XML dosyası bulunan bir ZIP arşividir. Biçimin resmî bir teknik şartnamesi yayımlanmamıştır. Bu araç, biçimi kamuya açık açık kaynak belgelerden ve gerçek UDF örneklerinden öğrenir; desteklenmeyen bir öğeyle karşılaşırsa dosyanın altında yazar.</p>
+    <ul>
+      <li><strong>UDF'den Word ve PDF'e:</strong> metin, paragraf girintileri ve aralıkları, sekme durakları, yazı tipi, boyut, kalın, italik, altı çizili, renk, numaralı ve madde işaretli listeler, tablolar, resimler, üstbilgi, altbilgi ve sayfa numarası aktarılır.</li>
+      <li>Sağa ya da ortaya hizalı sekme durakları PDF'te sola hizalı durak gibi işlenir. Word çıktısında doğru aktarılır.</li>
+      <li><strong>Word'den UDF'ye (deneme):</strong> sayfa numarası alanları aktarılmaz; dikey birleştirilmiş tablo hücreleri ayrı hücrelere bölünür; A4 dışındaki sayfa boyutları A4'e çevrilir. Üretilen dosya UYAP Doküman Editörü'nde henüz sınanmadı. UYAP'a göndermeden önce Editör'de açıp kontrol edin.</li>
+    </ul>
+
+    <h3>Word'den PDF'e</h3>
+    <ul>
+      <li>Times New Roman, Arial ve Calibri yerine harf genişlikleri bunlarla aynı olan açık lisanslı yazı tipleri (Tinos, Arimo, Carlito) kullanılır. Satır uzunlukları bu yüzden Word'e çok yakın çıkar. Başka yazı tipleri bu üçünden birine eşlenir.</li>
+      <li>Dipnotlar sayfa altında değil, belgenin sonunda yer alır. Metin kutularının içeriği normal paragraf olarak eklenir. Denklemler, grafikler, SmartArt ve EMF/WMF resimler aktarılmaz.</li>
+      <li>Belgenin aynen korunması gereken durumlarda Word'ün kendi "PDF olarak kaydet" özelliğini kullanın.</li>
+    </ul>
+
+    <h3>PDF düzenleme</h3>
+    <ul>
+      <li>Parola korumalı ya da düzenlemesi kısıtlanmış PDF'ler, önce "PDF kilidini aç" aracıyla açılmalıdır.</li>
+      <li>"Sayfaları düzenle" aracında form alanları ve yer imleri yeni dosyaya taşınmaz; sayfa içeriği olduğu gibi kalır.</li>
+      <li>Her aracın kendi sınırları, aracın sayfasında "Bu aracın sınırları" başlığı altında yazar.</li>
+    </ul>
+
+    <h3>OCR (metin tanıma)</h3>
+    <ul>
+      <li>Tanıma, Tesseract motoru ve Türkçe dil verisiyle tarayıcınızda yapılır. İlk kullanımda yaklaşık 7 MB'lık motor ve dil dosyası bu siteden yüklenir.</li>
+      <li>Doğruluk taramanın netliğine bağlıdır. El yazısı, mühür ve imza okunmaz. Tanınan metni önemli işlerde aslıyla karşılaştırın.</li>
+    </ul>
+
+    <h3>Karartma ve beyaz örtü farkı</h3>
+    <ul>
+      <li>"Karart" aracı, işaretlenen sayfayı görüntüye çevirip kutunun altındaki yazıyı dosyadan siler. Bilgi kopyalanamaz ve aranamaz.</li>
+      <li>"PDF'e yazı, imza ve şekil ekle" aracındaki beyaz örtü yalnızca görüntüyü kapatır; altındaki yazı dosyada kalır. Gizli bilgi için bunu kullanmayın.</li>
+      <li>Otomatik arama her şeyi bulamayabilir. Karartılmış dosyayı paylaşmadan önce her sayfayı gözle kontrol edin.</li>
+    </ul>
+
+    <h3>İmza</h3>
+    <ul>
+      <li>Çizerek, yazarak ya da görsel yükleyerek eklenen imza bir resimdir. 5070 sayılı Elektronik İmza Kanunu anlamında güvenli elektronik imza değildir ve onun hukuki sonuçlarını doğurmaz.</li>
+    </ul>
+
+    <h3>Kullanılan açık kaynak yazılımlar</h3>
+    <div class="tablo-kap">
+      <table class="kunye-tablo">
+        <thead><tr><th>Yazılım</th><th>Sürüm</th><th>Lisans</th><th>Görevi</th></tr></thead>
+        <tbody>
+          <tr><td>pdf-lib</td><td class="kod">1.17.1</td><td>MIT</td><td>PDF sayfalarını birleştirme, bölme, düzenleme; yazı, imza ve form</td></tr>
+          <tr><td>PDF.js (Mozilla)</td><td class="kod">3.11.174</td><td>Apache 2.0</td><td>Sayfa önizlemeleri, metin çıkarma, sayfayı resme çevirme</td></tr>
+          <tr><td>pdfmake</td><td class="kod">0.2.10</td><td>MIT</td><td>Word ve UDF'den PDF üretimi</td></tr>
+          <tr><td>JSZip</td><td class="kod">3.10.1</td><td>MIT</td><td>UDF ve Word dosyalarını açma, ZIP paketleme</td></tr>
+          <tr><td>UTIF.js</td><td class="kod">3.1.0</td><td>MIT</td><td>TIFF okuma</td></tr>
+          <tr><td>qpdf (WebAssembly derlemesi)</td><td class="kod">12.2.0</td><td>Apache 2.0</td><td>Küçültme, parola koyma ve kaldırma</td></tr>
+          <tr><td>Tesseract.js ve Tesseract</td><td class="kod">5.1.1</td><td>Apache 2.0</td><td>OCR (metin tanıma)</td></tr>
+          <tr><td>tessdata_best (Türkçe)</td><td class="kod">4.0.0</td><td>Apache 2.0</td><td>Türkçe tanıma verisi</td></tr>
+          <tr><td>fontkit</td><td class="kod">1.1.1</td><td>MIT</td><td>PDF'e Türkçe karakterli yazı ekleme</td></tr>
+          <tr><td>jsdiff</td><td class="kod">5.2.0</td><td>BSD 3-Clause</td><td>Belge karşılaştırma</td></tr>
+          <tr><td>Tinos, Arimo, Carlito</td><td class="kod">Google Fonts</td><td>SIL OFL 1.1</td><td>PDF yazı tipleri</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>UDF okuyucu ve yazıcı, Word okuyucu ve yazıcı, PDF'ten Word'e dönüştürme, sıkıştırma ve karartma bölümleri bu site için yazıldı; dosyalarınızı hiçbir dış hizmete göndermez.</p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="sarmal">
+    <p>Bu araçlar ücretsizdir; reklam, üyelik ve çerez içermez. Çıktıları kullanmadan önce kontrol edin.</p>
+    <p>Hazırlayan: Av. Zafer Kaymak, Antalya Barosu · Deneme sürümü</p>
+  </div>
+</footer>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="assets/model.js"></script>
+<script src="assets/udf.js"></script>
+<script src="assets/docx-oku.js"></script>
+<script src="assets/docx-yaz.js"></script>
+<script src="assets/pdf-yaz.js"></script>
+<script src="assets/ornekler.js"></script>
+<script src="assets/ortak.js"></script>
+<script src="assets/arayuz.js"></script>
+<script src="assets/pdf-yardim.js"></script>
+<script src="assets/arac-cerceve.js"></script>
+<script src="assets/araclar-sayfa.js"></script>
+<script src="assets/araclar-optimize.js"></script>
+<script src="assets/araclar-donustur.js"></script>
+<script src="assets/araclar-gelismis.js"></script>
+<script src="assets/yonlendirici.js"></script>
+
+<footer class="za"><div><div><p><b>Av. Zafer Kaymak</b><br>Antalya Barosu 9911</p><p>Yeni Mah. Dr. Derviş Eroğlu Dörtyol Blv. No:&nbsp;44/1<br>Kemer / Antalya</p></div><div><p><a href="tel:+905469515626">+90 546 951 56 26</a><br><a href="mailto:av.zkaymak@gmail.com">av.zkaymak@gmail.com</a></p><p>Pazartesi–Cuma 09.30–20.00<br>Cumartesi 12.00–20.00</p></div><nav aria-label="Alt menü"><a href="/makaleler/">Makaleler</a><a href="/hesaplama/">Hesaplamalar</a><a href="/kararlar/">Kararlar</a><a href="/#rehberler">Rehberler</a><a href="/mevzuat/">Kanunlar</a><a href="/belge/">Belge araçları</a><a href="/arama/">Arama</a><a href="/#iletisim">Konum ve iletişim</a></nav><p class="uy">© 2026 Av. Zafer Kaymak. Bu sitedeki yazılar, karar notları ve hesaplama araçları Avukatlık Kanunu ve Türkiye Barolar Birliği Meslek Kuralları çerçevesinde bilgilendirme amacıyla hazırlanmıştır; somut bir olay için hukuki görüş yerine geçmez.</p></div></footer>
+</body>
+</html>
